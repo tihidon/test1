@@ -12,6 +12,37 @@ Istorijski indeks dokumenata za P3 (nije trenutni runtime dokaz): `tihidon/test1
 
 ### DOC-003 — aktuelni Agent Team registar (snapshot 26.11.2026)
 
+Read-back 29.11.2026: [Snail City Agent Team](https://chatgpt.com/plugins/plugins_6b07821ba2488191803130852db1560a) **0.7.19**, release `pluginrel_6b0c86e2725881919dd28562f443d25d`, USER/PRIVATE. Oba manifesta potvrđena, 37/37 fajlova ponovo pročitano, 19/19 izmenjenih fajlova odgovara kandidatu, 16/16 profila referencira zajednički behavior.md i sadrži samo važeći interni postupak provere dokaza. Zajednički vodič upućuje na sistemsku primenu promena uključujući razvoj igre (test1 #106, `ec1db4d13171eea5cab2d6dfb96bbecc2348f523`; test-cl1 #20, `db73083309c883f361b8f3af48122e01a73acbe5`). Zasebni [Defensive Auditor](https://chatgpt.com/plugins/plugins_6b09efdf3dd88191a86ccd61374c07ae) **0.1.13**, release `pluginrel_6b0c83a87ae48191940a599911a2f98b`, USER/PRIVATE, 5/5 fajlova pročitano, read-only ograničenja zadržana. Otvorena obuka i predaja [#101](https://github.com/tihidon/test1/issues/101#issuecomment-7261715043). Objava i read-back nisu dokaz host aktivacije, stvarnog prijema u zasebnoj sesiji niti kompetencije. Bez promena dozvola, runtime-a ili deploy-a.
+
+| Profil | Objavljena verzija |
+|---|---|
+| `coordinate-team` | 0.5.17 |
+| `team-agent-conduct` | 0.1.3 |
+| `team-architecture` | 0.5.11 |
+| `team-chromium-qa` | 0.5.8 |
+| `team-defensive-auditor` | 0.1.8 |
+| `team-engineering` | 0.5.10 |
+| `team-handoff` | 0.5.8 |
+| `team-legal` | 0.1.3 |
+| `team-marketing` | 0.3.4 |
+| `team-qa-assurance` | 0.5.9 |
+| `team-qa-planning` | 0.5.8 |
+| `team-qa-release` | 0.5.8 |
+| `team-reliability` | 0.5.9 |
+| `team-rendering` | 0.5.9 |
+| `team-stress-test` | 0.5.9 |
+| `team-visual-design` | 0.5.14 |
+
+### Istorijski DOC-003 snapshot — paket 0.7.18
+
+29.11.2026: release `pluginrel_6b0c81ec50588191901b144cdc4ce4ae`, 37 fajlova i 16 profila; dopunjen zajednički vodič, profili pojedinačno usklađeni u 0.7.19. Dokaz u [PR #106](https://github.com/tihidon/test1/pull/106#issuecomment-7261633232).
+
+### Istorijski DOC-003 snapshot — paket 0.7.16
+
+Read-back 29.11.2026: [Snail City Agent Team](https://chatgpt.com/plugins/plugins_6b07821ba2488191803130852db1560a) **0.7.16**, release `pluginrel_6b0b749884288191914da0f390bff5d1`, USER/PRIVATE. Oba manifesta potvrđena, 37 fajlova, svih 16 profila očuvano i referencira zajednički behavior.md. Dodata jedna referenca `competence-practice.md` sa 9 oblasti i predajama svih 16 uloga; dopunjeni behavior.md i coordinator-stress.md. Otvorena obuka iz [#101](https://github.com/tihidon/test1/issues/101), ne novi standard/gate, ne trajno odobrenje istorijskih popravki. Objavljeni sadržaj ponovo pročitan; aktivna sesija i dalje čita prethodnu verziju zajedničkog vodiča, nova referenca u njoj nije dostupna. Aktivacija i individualna kompetencija NOT RUN/BLOCKED, nema D7 sertifikacije. Zasebni Auditor plugin nije menjan ovom Team revizijom; timska auditorska uloga uključena. Verzije pojedinačnih SKILL.md ostale iste. Bez promene runtime-a i dozvola.
+
+### Istorijski DOC-003 snapshot — paket 0.7.15
+
 Read-back 28.11.2026: [Snail City Agent Team](https://chatgpt.com/plugins/plugins_6b07821ba2488191803130852db1560a) **0.7.15**, release `pluginrel_6b0af31de3748191ae78b9446398e0ac`, USER/PRIVATE. Oba manifesta 0.7.15, inventar 36 fajlova, 16/16 profila pročitano i referencira zajednički behavior.md. Verzije pojedinačnih profila ostaju kao u tabeli snapshot-a 0.7.14 ispod. Zajednički vodič sadrži očuvanje smisla, produktivnost, očuvanje korisnog rada, logičku podelu i referencu na Forced Read/AUTO SCAN i kontrolisanu kompleksnost. Coordinator-stress sadrži C15–C18 kao javne trening-scenarije. Ovo je potvrda sadržaja objavljenog paketa, ne dokaz automatskog pokretanja, ponašajne kvalifikacije ili odvojenih sesija. #98 je integrisan u test1 na `f261012ab17ab55dd2854f464dd7a77e78fce8c9`; SSOT/QA-FREEZE/EEG ostaju dokumentacioni QA kandidati. Bez promene dozvola ili runtime-a.
 
 ### Istorijski DOC-003 snapshot — paket 0.7.14
