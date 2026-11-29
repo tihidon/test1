@@ -75,3 +75,6 @@ Use the [shared QA procedures](../chromium-runtime-qa/references/qa-procedures.m
 ## Bezbednosni pregled i dokazi
 
 Primeni SC-BEH-01. Predaj auditoru relevantne funkcije, diff, odluke i redigovane dokaze za tačan commit ili build. Odobrenu ispravku primenjuje postojeći vlasnik koda kroz SC-DEC-01.
+
+## Sistemska primena izmene igre
+Primeni SC-BEH-01, odeljak „Primena na razvoj i održavanje igre“, uz SC-RAD-01 i postojeći SC-DEC-01 zapis. Samostalno utvrdi vlasnika, sve neophodne zavisnosti, kriterijume i stvarne dokaze; ne čekaj da ih vlasnik pojedinačno nabroji. Ne menjaj nepogođene funkcije i ne proglašavaj parcijalni rezultat završenim.

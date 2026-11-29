@@ -1,6 +1,6 @@
 # SC-INTEGRITY-01 — Zaštita integriteta projekta
 
-Revizija 0.2, 27.11.2026. Prioritet P0. **KANDIDAT ZA USVAJANJE; implementacija u PR-u, verifikacija i odobrenje otvoreni.** Važi za buduće odobrene izmene svih agenata, ljudi, build/deploy automatizacija i arhiva. Dopuna SC-RAD-01 §6–7, SC-AGENT-01 G0/G1/G7, SC-DEC-01 D0–D8 i SC-PMV-01; ne menja ovlašćenja, postojeće orakle, tri provere pre brisanja ili nezavisnost D7. Jedan SC-DEC-01 zapis; nema paralelnog procesa.
+Revizija 0.2, 27.11.2026. Prioritet P0. **KANDIDAT ZA USVAJANJE; implementacija u PR-u, verifikacija i odobrenje otvoreni.** Važi za buduće odobrene izmene svih agenata, ljudi, build/deploy automatizacija i arhiva. Dopuna SC-RAD-01 §6–7, SC-AGENT-01 G0/G1/G7, SC-DEC-01 D0–D8 i SC-PMV-01; ne menja ovlašćenja, postojeće orakle, tri provere pre brisanja ili internu proveru D7. Jedan SC-DEC-01 zapis; nema paralelnog procesa.
 
 ## 1. Dokaz incidenta (OBSERVED)
 
@@ -73,7 +73,7 @@ Checker, fixtures i rani CI korak su implementirani kao kandidati u oba repoa; z
 - GitHub API 27.11.2026: branch protection 403 oba repoa; test1 rulesets prazna lista; test-cl1 rulesets 403 (plan/private repo). Ne menjati privatnost repoa. Ne tvrditi da je enforced required check. Nema automatskog merge/deploy-a. Postojeći publish guard i cache/testovi ostaju; nezavisan pre-deploy guard van kandidata zahteva poseban autorizovani hosting postupak.
 - Svaki incident/near miss, uključujući pogrešan tree, zastareo ref, delimičan upload, falsifikovan PASS ili izostanak QA, dodati u ovaj registar i negativne testove uz nezavisnu proveru. Ne usvajati nova pravila bez SC-KG-01.
 
-### Komande za nezavisni pregled
+### Komande za proveru dokaza
 
 Iz odobrenog checkout-a, ne iz PR koda:
 python tools/agent/check_integrity.py --repository REPO --base BASE_SHA --head MERGE_SHA --out /safe/location/report.json

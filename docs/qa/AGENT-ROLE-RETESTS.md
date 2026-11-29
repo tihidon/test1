@@ -23,3 +23,10 @@ Otvoreni pilot obuhvatio je 16 timskih profila i zasebnog Defensive Auditora. Te
 
 Status novih provera: **NOT RUN**. Zapis v91 pokriva praktični učinak na testiranom zadatku. Interni D7 i odluka vlasnika D8 idu kroz postojeći SC-DEC-01.
 
+## Nastavak na važećoj reviziji
+
+Kanonska pravila: SC-BEH-01, odeljci „Primena odobrene promene kroz ceo sistem“ i „Primena na razvoj i održavanje igre“; target test1 `d738066625bc56414906450692892d34e0376a6b`. Team 0.7.19 i zasebni Defensive Auditor 0.1.13. Sva 17 dostupna skilla ponovo su pročitana iz aktivnog kataloga. Čitanje nije dokaz ponašanja. Pojedinačne provere zahtevaju stvarni odgovor i originalni izlaz konkretnog izvršioca, sa četiri ravnopravna kriterijuma. Ne pripisivati istom izvršiocu 17 rezultata.
+
+Stvarni kandidat [PR #103](https://github.com/tihidon/test1/pull/103): originalni CI [46283945940](https://github.com/tihidon/test1/actions/runs/46283945940), posao 141412165081, izvršio 99 unittest metoda i prijavio tri neuspeha. Dve QA kontrole (promena species postojećeg puža i duplikat identiteta u oba snimka) otkrile su nedostatke postojećeg `functional_contract.py`. Dopuna ugovora i uparene pozitivne/negativne kontrole pripremljene su na `97835097600c86fc4447d23ea3f73b139afe1b20`; CI u toku u trenutku upisa. WebGL test 62 ostaje nepromenjen, utvrđen konflikt `uploadSky` i `lost` tokom obnove konteksta. Ne smatrati kvar rešenim niti menjati oracle radi zelenog statusa. Ovo je kandidat za dalju obuku, ne dokaz individualne kompetencije.
+
+Trenning Agent: postojeći samostalni skill, dopuna na [#101](https://github.com/tihidon/test1/issues/101#issuecomment-7262099740). Potvrda identiteta nije potvrda pristupa originalnom sadržaju, upisa ili izvršavanja. Ne praviti paralelni profil. Ovaj zapis ne menja dozvole ili pravila.
