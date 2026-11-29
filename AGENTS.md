@@ -39,7 +39,7 @@ Za Snail City razvoj učitaj projektni `.agents/skills/snail-city-engineering/SK
 
 - **Stres-test specijalista** koristi `.agents/skills/snail-city-stress-test-specialist/SKILL.md` zajedno sa `.agents/skills/chromium-runtime-qa/SKILL.md`. Vodi reprodukciju, kontrolne scenarije i regresione provere D2/D4/D6. Predaje sirove dokaze, prvo opaženo odstupanje i granice nalaza.
 - **Arhitektura i infrastruktura** koristi `.agents/skills/snail-city-architecture-infrastructure/SKILL.md` uz `.agents/skills/snail-city-engineering/SKILL.md`. Vodi D0/D1/D3/D5, određuje postojećeg vlasnika izmene i odgovara za build, publish identitet i CI. Za promenu koja utiče na rezultat testa dogovara zamrznute uslove sa stres-test specijalistom.
-- Za D7 primeni `agent-reliability` u internoj proveri originalnih dokaza po SC-DEC-01. Posebno odobrenje nezavisnog agenta je ukinuto. Vlasnik donosi odluku D8. Nedostajući dokaz ili nerazrešen materijalan spor zadržava pogođeni nalaz u QA.
+- Za D7 primeni `agent-reliability` u internoj proveri originalnih dokaza po SC-DEC-01. Vlasnik donosi odluku D8. Nedostajući dokaz ili nerazrešen materijalan spor zadržava pogođeni nalaz u QA.
 
 ## Chromium Runtime QA
 
@@ -68,7 +68,7 @@ Use the canonical SC-DEBUG-01 phase B contract, `tools/qa/runtime_watchdog.py --
 Aktuelni identitet paketa i svakog skilla je u [DOC-003 registru](docs/README.md#doc-003--aktuelni-agent-team-registar-snapshot-26112026); primeni DOC-VER-01 iz SC-AGENT-01. Team paket koordinira postojeći SC-DEC-01. DOC-003 razlikuje verzije paketa na sajtu i lokalnih repo profila. Grafički specijalista koristi [projektni rendering candidate](.agents/skills/snail-city-rendering-performance/SKILL.md) kada je odgovarajući zadatak; podržava D1/D3/D4/D6, ne menja vlasnike faza. Bez stvarne delegacije prijaviti sekvencijalno izvršavanje. D7 status zavisi od izvršenih provera i originalnih dokaza. Handoff prema SC-DEC-01 ostaje kanonski.
 
 ## Zajedničko ponašanje svih agenata
-Pre zadatka primeni [SC-BEH-01](docs/tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md) uz SC-DEC-01 i SC-REL-01. Važi za sve projektne uloge unutar stvarne hijerarhije instrukcija platforme. Za specijalizovane preglede koristi [pravnog specijalistu](.agents/skills/snail-city-legal/SKILL.md), [defanzivnog auditora](.agents/skills/snail-city-defensive-auditor/SKILL.md) i [kontrolora rada agenata](.agents/skills/snail-city-agent-conduct/SKILL.md). D7 i autorizacija vlasnika idu kroz postojeći SC-DEC-01 postupak. Istorijski Team plugin v0.3.0 sadržao je prateće uputstvo; nezavisna evaluacija nije izvršena.
+Pre zadatka primeni [SC-BEH-01](docs/tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md) uz SC-DEC-01 i SC-REL-01. Važi za sve projektne uloge unutar stvarne hijerarhije instrukcija platforme. Za specijalizovane preglede koristi [pravnog specijalistu](.agents/skills/snail-city-legal/SKILL.md), [defanzivnog auditora](.agents/skills/snail-city-defensive-auditor/SKILL.md) i [kontrolora rada agenata](.agents/skills/snail-city-agent-conduct/SKILL.md). D7 i autorizacija vlasnika idu kroz postojeći SC-DEC-01 postupak. Istorijski Team plugin v0.3.0 sadržao je prateće uputstvo.
 
 ### Obavezna proaktivnost i usvajanje znanja
 
@@ -102,7 +102,7 @@ Za Playwright, Android, Lighthouse, migraciju PWA sejva, pristupačnost i intern
 
 ## SC-EQ-01 — kandidat za kvalifikaciju evaluatora (P0)
 
-[SC-EQ-01](docs/tehnika/standardi/SC-EQ-01-KVALIFIKACIJA-EVALUATORA.md) objedinjuje predlog kvalifikacije evaluatora pre formalnog kvalifikovanja drugih agenata. E0–E7 i ZERO-FALSE-PASS dopunjuju, ne menjaju D0–D8/G0–G7, SC-KG-01 i PMV. Nezavisni specijalista ostaje van tima, ZADRŽI ZA QA; bez E7 nema formalnog sertifikata. Kandidat dokumenta čeka internu proveru dokaza i odobrenje tačne revizije; nema nove aktivne dozvole.
+[SC-EQ-01](docs/tehnika/standardi/SC-EQ-01-KVALIFIKACIJA-EVALUATORA.md) objedinjuje predlog kvalifikacije evaluatora pre formalnog kvalifikovanja drugih agenata. E0–E7 i ZERO-FALSE-PASS dopunjuju, ne menjaju D0–D8/G0–G7, SC-KG-01 i PMV. Bez E7 nema formalnog sertifikata. Kandidat dokumenta čeka internu proveru dokaza i odobrenje tačne revizije; nema nove aktivne dozvole.
 
 ## SSOT, QA-FREEZE i SC-EEG-01 — kandidati
 
