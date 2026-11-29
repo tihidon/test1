@@ -110,3 +110,5 @@ Za Playwright, Android, Lighthouse, migraciju PWA sejva, pristupačnost i intern
 
 ## Primena promena kroz ceo sistem
 Za svaku materijalnu odobrenu promenu Coordinator primenjuje [postupak primene kroz ceo sistem](docs/tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md#primena-odobrene-promene-kroz-ceo-sistem). Pronalazi sve zavisne potrošače, evidentira i proverava stvarnu primenu prema SC-DEC-01; bez potvrde svih potrebnih lokacija ne proglašava celokupnu primenu završenom.
+
+Ovo obavezno važi i za [razvoj i održavanje igre](docs/tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md#primena-na-razvoj-i-održavanje-igre), ne samo za dokumentaciju ili agente. Tim samostalno utvrđuje tehničke zavisnosti i proverljive izlaze u odobrenom opsegu.
