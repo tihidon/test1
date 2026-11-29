@@ -5,7 +5,7 @@ from functional_contract import (CASE_IDS,purchase,durable,unchanged_inventory,a
 class FunctionalContractTests(unittest.TestCase):
     def setUp(self):
         self.a={"saveId":"fixture","revision":3,"level":1,"sliz":1000,"diamonds":10,"tokens":3,
-                "eggs":[{"id":"a","kind":0}],"snails":[{"id":"s"}],"built":[],"playerName":"QA"}
+                "eggs":[{"id":"a","kind":0}],"snails":[{"id":"s","species":0}],"built":[],"playerName":"QA"}
         self.b=copy.deepcopy(self.a)
         self.b.update(revision=4,sliz=900)
         self.b["eggs"].append({"id":"b","kind":0})
@@ -73,3 +73,22 @@ class FunctionalContractTests(unittest.TestCase):
         a=copy.deepcopy(self.b);a["eggs"][0]["kind"]=1
         b=copy.deepcopy(a);b["eggs"][0]["kind"],b["eggs"][1]["kind"]=0,1
         with self.assertRaisesRegex(AssertionError,"egg_kinds"):durable(a,b)
+    def test_purchase_existing_snail_species_change(self):
+        self.b["snails"][0]["species"]=1
+        with self.assertRaisesRegex(AssertionError,"existing snail species"):purchase(self.a,self.b)
+    def test_durable_existing_snail_species_change(self):
+        a=copy.deepcopy(self.b);a["snails"][0]["species"]=1
+        with self.assertRaisesRegex(AssertionError,"snail_species"):durable(self.b,a)
+    def test_durable_duplicate_snail_identity_in_both_snapshots(self):
+        a=copy.deepcopy(self.b);a["snails"].append({"id":"s","species":1})
+        b=copy.deepcopy(a);b["revision"]+=1
+        with self.assertRaisesRegex(AssertionError,"duplicate committed snail"):durable(a,b)
+    def test_durable_snail_order_and_mutable_fields_may_change(self):
+        a=copy.deepcopy(self.b);a["snails"].append({"id":"s2","species":1,"hp":10})
+        b=copy.deepcopy(a);b["snails"].reverse();b["snails"][0]["hp"]=9;b["revision"]+=1
+        durable(a,b)
+    def test_invalid_snail_species_rejected(self):
+        for species in (None,False,"0",0.0,-1):
+            with self.subTest(species=species):
+                a=copy.deepcopy(self.b);a["snails"][0]["species"]=species
+                with self.assertRaisesRegex(AssertionError,"invalid committed snail"):durable(self.b,a)
