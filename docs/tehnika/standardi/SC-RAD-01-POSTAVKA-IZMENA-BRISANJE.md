@@ -106,6 +106,8 @@ Nova globalna promenljiva na `window`/`globalThis` (osim postojećih bootstrap t
 
 ## 5. Izmena: kako se menja bez kvara
 
+Za svaku materijalnu izmenu igre primeni i [sistemsku primenu na razvoj i održavanje igre](SC-BEH-01-PONASANJE-AGENATA.md#primena-na-razvoj-i-održavanje-igre). Utvrdi sve zavisnosti i izlaze pre izmene; proveri stvarnu primenu prema postojećem postupku i gate-ovima, bez novog registra.
+
 ### R01 — Identitet pre rada (MORA)
 Zapisati `git rev-parse HEAD`, `sha256sum index.html` i verziju iz `version.json`. Bez toga nema poređenja pre/posle ni rollback-a.
 

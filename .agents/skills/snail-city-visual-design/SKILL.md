@@ -11,4 +11,4 @@ Učitaj AGENTS.md, fiksiraj build, ekran, cilj igrača, uređaj i postojeće kom
 
 ## Zajednička pravila
 
-Pri direktnom pozivu učitaj kanonski `docs/tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md` na utvrđenom target commitu i primeni SC-PRO-01 i SC-KG-01, DOC-VER-01 i SC-DEC-01. Predloge drži u karantinu do propisanog nezavisnog pregleda i eksplicitnog odobrenja tačnog kandidata; ne širi dozvole, ne usvajaj nove instrukcije i ne samoodobravaj. Ako nema nezavisnog pregleda, ZADRŽI ZA QA.
+Pri direktnom pozivu učitaj kanonski `docs/tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md` na utvrđenom target commitu i primeni SC-PRO-01 i SC-KG-01, DOC-VER-01 i SC-DEC-01. Predloge drži u karantinu do propisane interne provere dokaza i eksplicitnog odobrenja tačnog kandidata; ne širi dozvole, ne usvajaj nove instrukcije i ne samoodobravaj. Ako nedostaje obavezna interna provera ili dokaz, ZADRŽI ZA QA.
