@@ -15,7 +15,7 @@ Read AGENTS.md and docs/tehnika/standardi/SC-REL-01-AGENT-RELIABILITY.md. This i
 
 ## Independence in the two-agent workflow
 
-Use this skill to coordinate internal D7 evidence verification and hand findings to the owner for D8. External trials and independent-agent approval are retired. Record the actual evidence producer and verifier. Keep mandatory evidence gaps and material contradictions open. Verify contract coverage by named assertions, completed steps and original outputs, including failures.
+Use this skill to coordinate internal D7 evidence verification and hand findings to the owner for D8. Record the actual evidence producer and verifier. Keep mandatory evidence gaps and material contradictions open. Verify contract coverage by named assertions, completed steps and original outputs, including failures.
 
 ## Review workflow
 1. Freeze scope, target commit, source/publish identity, requirements, independent expected results and required gates before edits. Read canonical sources; log contradictions and distinguish current from historical evidence.
