@@ -1,6 +1,6 @@
 # SC-REL-01 — pouzdanost rada AI agenta
 
-Obavezno odobrenje nezavisnog agenta je ukinuto. D7 je interna provera originalnih dokaza prema važećem SC-DEC-01. Reliability koordinira proveru, a vlasnik donosi odluku D8.
+D7 je interna provera originalnih dokaza prema važećem SC-DEC-01. Reliability koordinira proveru, a vlasnik donosi odluku D8.
 
 Status: kandidat, dodatak postojećim standardima. Vlasnik implementacije ostaje snail-city-engineering; chromium-runtime-qa izvršava runtime test; agent-reliability koordinira internu proveru originalnih dokaza. Skill nije sigurnosna granica niti garant tačnosti modela.
 
