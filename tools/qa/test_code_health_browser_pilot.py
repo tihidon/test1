@@ -385,5 +385,114 @@ class CodeHealthBrowserPilot(unittest.TestCase):
             gl.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();clearTimeout(timer);ok(gl.isContextLost())},{once:true});
             gl.getExtension('WEBGL_lose_context').loseContext()})""", True, extension="WEBGL_lose_context")
 
+
+    # Source-bound component tests: execute the existing renderer module without
+    # changing its bytes; synthetic images, not full gameplay or physical GPU.
+    def load_project_renderer(self):
+        from pathlib import Path
+        import hashlib
+        source=Path(__file__).resolve().parents[2]/"src/js/block-21.js"
+        data=source.read_bytes()
+        code=data.decode("utf-8")
+        start="modules.renderer=(()=>{"
+        stop="modules.sceneManager=(()=>{"
+        self.assertEqual(code.count(start),1)
+        self.assertEqual(code.count(stop),1)
+        a=code.index(start); b=code.index(stop,a)
+        module=code[a:b]
+        print("CH-SOURCE",self._testMethodName,json.dumps({
+            "source_sha256":hashlib.sha256(data).hexdigest(),
+            "module_sha256":hashlib.sha256(module.encode()).hexdigest()}),flush=True)
+        result=self.page.evaluate("""(source)=>{
+            const modules={frames:{frames:{island:{},race:{}}}};
+            new Function('modules',source)(modules);
+            const c=document.createElement('canvas');document.body.append(c);
+            const r=new modules.renderer.Renderer(c);r.resize(8,8,1);window.projectRenderer=r;
+            return {backend:r.backend,webgl:Boolean(r.gl)};
+        }""",module)
+        if not result["webgl"]:
+            self.skipTest("BLOCKED: project renderer selected Canvas 2D")
+        self.assertEqual(result["backend"],"WebGL 1")
+
+    def test_61_project_renderer_protects_active_and_island_textures(self):
+        self.load_project_renderer()
+        self.check("""()=>{const r=window.projectRenderer,g=r.gl;
+            const image=document.createElement('canvas');image.width=image.height=2;
+            for(const k of ['island','active-race','retired-race'])r.upload(k,image);
+            r.active='active-race';const t=r.textures.get('retired-race');
+            const decisions=['island','active-race','retired-race'].map(k=>r.releaseTexture(k));
+            return [decisions,[...r.textures.keys()].sort(),g.isTexture(t),g.getError()]}""",
+            [[False,False,True],["active-race","island"],False,0])
+
+    def test_62_project_renderer_sky_restored_after_context_loss(self):
+        self.load_project_renderer()
+        if not self.page.evaluate("()=>Boolean(window.projectRenderer.gl.getExtension('WEBGL_lose_context'))"):
+            self.skipTest("BLOCKED: WEBGL_lose_context unavailable")
+        self.check("""async()=>{const r=window.projectRenderer,g=r.gl;
+            function art(color){const c=document.createElement('canvas');c.width=c.height=2;
+                const x=c.getContext('2d');x.fillStyle=color;x.fillRect(0,0,2,2);return c}
+            const island=art('#000000'),sky=art('#00ff00');
+            r.images.set('island',island);r.sceneAtlas='island';r.upload('island',island);
+            r.skyImages.day=sky;r.uploadSky('day',sky);
+            function sample(){const begun=r.begin('island','#000000'),drawn=begun&&r.drawSky('day');
+                const pixels=new Uint8Array(4);g.readPixels(4,4,1,1,g.RGBA,g.UNSIGNED_BYTE,pixels);
+                return [Boolean(begun),Boolean(drawn),Array.from(pixels)]}
+            const before=sample(),old=r.skyTextures.day,ext=g.getExtension('WEBGL_lose_context');
+            let lostEvent=false;
+            await new Promise((ok,bad)=>{
+                const timer=setTimeout(()=>bad(Error('project renderer restore timeout')),5000);
+                r.onLoss=()=>{lostEvent=r.lost===true&&g.isContextLost();setTimeout(()=>ext.restoreContext(),150)};
+                r.onRestore=()=>{clearTimeout(timer);ok()};ext.loseContext();
+            });
+            const after=sample();
+            return {before,after,lostEvent,restores:r.gpuResets,backend:r.backend,
+                freshSky:Boolean(r.skyTextures.day&&r.skyTextures.day!==old&&g.isTexture(r.skyTextures.day)),
+                program:g.isProgram(r.program),buffer:g.isBuffer(r.buffer),error:g.getError()};
+        }""",{"before":[True,True,[0,255,0,255]],"after":[True,True,[0,255,0,255]],
+              "lostEvent":True,"restores":1,"backend":"WebGL 1","freshSky":True,
+              "program":True,"buffer":True,"error":0})
+
+    def test_63_project_renderer_resize_guard_and_dpr(self):
+        self.load_project_renderer()
+        self.check("""()=>{const r=window.projectRenderer,c=r.canvas;
+            let writes=0;const observer=new MutationObserver(()=>{});
+            observer.observe(c,{attributes:true,attributeFilter:['width','height']});
+            r.resize(8,8,1);writes=observer.takeRecords().length;
+            r.resize(8,8,2);const changed=observer.takeRecords().length;observer.disconnect();
+            return [writes,changed,c.width,c.height,r.width,r.height,r.dpr]}""",[0,2,16,16,8,8,2])
+
+    def test_64_existing_purchase_oracle_rejects_changed_snail_species(self):
+        # Actual existing oracle, synthetic committed records only.
+        import copy
+        from functional_contract import purchase
+        a={"saveId":"fixture","revision":3,"level":1,"sliz":1000,"diamonds":10,"tokens":3,
+           "eggs":[{"id":"a","kind":0}],"snails":[{"id":"s","species":0,"hp":10}],
+           "built":[],"playerName":"QA"}
+        b=copy.deepcopy(a);b.update(revision=4,sliz=900);b["eggs"].append({"id":"b","kind":0})
+        purchase(a,b) # positive control
+        b["snails"][0]["species"]=1
+        try:
+            purchase(a,b)
+        except AssertionError as exc:
+            print("CH-ORACLE test_64 rejected:",str(exc),flush=True)
+        else:
+            self.fail("ORACLE_FALSE_ACCEPT: purchase accepted mutation of existing snail species")
+
+    def test_65_existing_durability_oracle_rejects_duplicate_snail_ids(self):
+        import copy
+        from functional_contract import durable
+        a={"saveId":"fixture","revision":3,"level":1,"sliz":1000,"diamonds":10,"tokens":3,
+           "eggs":[{"id":"a","kind":0}],"snails":[{"id":"s","species":0}],
+           "built":[],"playerName":"QA"}
+        b=copy.deepcopy(a);b["revision"]=4
+        durable(a,b) # positive control
+        a["snails"].append({"id":"s","species":1});b["snails"].append({"id":"s","species":1})
+        try:
+            durable(a,b)
+        except AssertionError as exc:
+            print("CH-ORACLE test_65 rejected:",str(exc),flush=True)
+        else:
+            self.fail("ORACLE_FALSE_ACCEPT: duplicate snail IDs in both committed snapshots")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
