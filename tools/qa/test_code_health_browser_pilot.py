@@ -164,5 +164,139 @@ class CodeHealthBrowserPilot(unittest.TestCase):
             return [a.filter(v=>v.op==='reward').length,a.reduce((s,v)=>s+v.amount,0)]}""",[2,10])
 
 
+    def test_21_once_listener(self):
+        self.check("""()=>{let n=0;const t=new EventTarget();t.addEventListener('x',()=>n++,{once:true});t.dispatchEvent(new Event('x'));t.dispatchEvent(new Event('x'));return n}""", 1)
+
+    def test_22_abort_signal_listener_cleanup(self):
+        self.check("""()=>{let n=0;const t=new EventTarget(),c=new AbortController();t.addEventListener('x',()=>n++,{signal:c.signal});t.dispatchEvent(new Event('x'));c.abort();t.dispatchEvent(new Event('x'));return n}""", 1)
+
+    def test_23_capture_flag_distinguishes_listener(self):
+        self.check("""()=>{let n=0;const t=new EventTarget(),f=()=>n++;t.addEventListener('x',f,true);t.addEventListener('x',f,false);t.dispatchEvent(new Event('x'));return n}""", 2)
+
+    def test_24_wrong_capture_flag_does_not_remove(self):
+        self.check("""()=>{let n=0;const t=new EventTarget(),f=()=>n++;t.addEventListener('x',f,true);t.removeEventListener('x',f,false);t.dispatchEvent(new Event('x'));return n}""", 1)
+
+    def test_25_mutation_observer_disconnect(self):
+        self.check("""async ()=>{let n=0;const e=document.createElement('div');document.body.append(e);const o=new MutationObserver(rs=>n+=rs.length);o.observe(e,{attributes:true});e.setAttribute('data-x','1');await Promise.resolve();o.disconnect();e.setAttribute('data-x','2');await Promise.resolve();return n}""", 1)
+
+    def test_26_mutation_observer_two_updates(self):
+        self.check("""async ()=>{let n=0;const e=document.createElement('div');document.body.append(e);const o=new MutationObserver(rs=>n+=rs.length);o.observe(e,{attributes:true});e.setAttribute('data-x','1');await Promise.resolve();e.setAttribute('data-x','2');await Promise.resolve();o.disconnect();return n}""", 2)
+
+    def test_27_resize_observer_disconnect(self):
+        self.check("""async ()=>{return await new Promise((ok,bad)=>{const e=document.createElement('div');e.style.cssText='width:10px;height:10px';document.body.append(e);let n=0;const timer=setTimeout(()=>bad(Error('observer timeout')),2000);const o=new ResizeObserver(()=>{n++;o.disconnect();e.style.width='20px';requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(timer);ok([n,e.getBoundingClientRect().width])}))});o.observe(e)})}""", [1, 20])
+
+    def test_28_hidden_and_invisible_are_not_equivalent(self):
+        self.check("""()=>{const e=document.createElement('div');e.style.cssText='width:40px;height:20px;visibility:hidden';document.body.append(e);const a=e.getBoundingClientRect().width;e.style.display='none';return [a,e.getBoundingClientRect().width]}""", [40, 0])
+
+    def test_29_css_variable_inheritance(self):
+        self.check("""()=>{const p=document.createElement('div'),e=document.createElement('span');p.style.setProperty('--tone','rgb(10,20,30)');e.style.color='var(--tone)';p.append(e);document.body.append(p);const a=getComputedStyle(e).color;p.style.setProperty('--tone','rgb(40,50,60)');return [a,getComputedStyle(e).color]}""", ["rgb(10, 20, 30)", "rgb(40, 50, 60)"])
+
+    def test_30_specificity_overrides_later_rule(self):
+        self.check("""()=>{const s=document.createElement('style');s.textContent='#panel{color:red}.panel{color:blue}';document.head.append(s);const e=document.createElement('div');e.id='panel';e.className='panel';document.body.append(e);return getComputedStyle(e).color}""", "rgb(255, 0, 0)")
+
+    def test_33_removed_element_can_still_have_listener(self):
+        self.check("""()=>{const e=document.createElement('button');let n=0;e.addEventListener('click',()=>n++);document.body.append(e);e.remove();e.click();return [e.isConnected,n]}""", [False, 1])
+
+    def test_38_denied_network_with_positive_control(self):
+        self.check("""async ()=>{const r=await fetch('/');let denied;try{await fetch('/not-allowed');denied='unexpected success'}catch(e){denied=e.name}return [r.status,denied]}""", [200, "TypeError"])
+
+    def test_39_stale_async_result_rejected(self):
+        self.check("""async ()=>{let generation=0,view='';let release;const slow=new Promise(ok=>release=ok);async function load(p){const g=++generation;const v=await p;if(g===generation)view=v}const pending=load(slow);await load(Promise.resolve('new'));release('old');await pending;return view}""", "new")
+
+    def test_40_stale_async_result_overwrites_without_guard(self):
+        self.check("""async ()=>{let view='';let release;const slow=new Promise(ok=>release=ok);async function load(p){view=await p}const pending=load(slow);await load(Promise.resolve('new'));release('old');await pending;return view}""", "old")
+
+    def test_43_resize_observer_positive_control(self):
+        self.check("""async ()=>{return await new Promise((ok,bad)=>{const e=document.createElement('div');e.style.cssText='width:10px;height:10px';document.body.append(e);const widths=[];const timer=setTimeout(()=>{o.disconnect();bad(Error('observer timeout'))},2000);const o=new ResizeObserver(rs=>{widths.push(rs[0].contentRect.width);if(widths.length===1)e.style.width='20px';else{o.disconnect();clearTimeout(timer);ok(widths)}});o.observe(e)})}""", [10, 20])
+
+    def test_31_keyboard_focus_skips_disabled(self):
+        self.page.set_content('<button id="a">A</button><button id="b" disabled>B</button><button id="c">C</button>')
+        self.page.locator('#a').focus()
+        self.page.keyboard.press('Tab')
+        self.check('()=>document.activeElement.id', 'c')
+
+    def test_32_keyboard_activation(self):
+        self.page.set_content('<button id="a">A</button>')
+        self.page.evaluate("()=>{window.count=0;document.querySelector('#a').addEventListener('click',()=>window.count++)}")
+        self.page.locator('#a').focus()
+        self.page.keyboard.press('Enter')
+        self.check('()=>window.count', 1)
+
+    def test_34_fresh_context_storage_isolation(self):
+        self.page.evaluate("()=>localStorage.setItem('fixture','42')")
+        other=self.browser.new_context(service_workers="block")
+        self.addCleanup(other.close)
+        other.route("**/*", lambda r: r.fulfill(status=200,content_type="text/html",body=HTML)
+                    if r.request.url==ORIGIN else r.abort())
+        page=other.new_page()
+        page.goto(ORIGIN,wait_until="load",timeout=5000)
+        value=page.evaluate("()=>localStorage.getItem('fixture')")
+        print("CH-PILOT",self._testMethodName,json.dumps({"expected":None,"observed":value}),flush=True)
+        self.assertIsNone(value)
+        self.check("()=>localStorage.getItem('fixture')","42")
+
+    def test_35_idb_atomic_rollback_two_writes(self):
+        self.check("""async()=>{const db=await ("""+DB_HELPER+""")();
+            const tx=db.transaction('ops','readwrite'),s=tx.objectStore('ops');let completed=0;
+            await new Promise((ok,bad)=>{tx.onabort=ok;tx.oncomplete=()=>bad(Error('unexpected commit'));
+            s.put(1,'a').onsuccess=()=>completed++;s.put(2,'b').onsuccess=()=>{completed++;tx.abort()}});
+            const v=await new Promise((ok,bad)=>{const r=db.transaction('ops').objectStore('ops').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});
+            db.close();return [completed,v]}""", [2,[]])
+
+    def test_36_idb_atomic_commit_two_writes(self):
+        self.check("""async()=>{const db=await ("""+DB_HELPER+""")();
+            const tx=db.transaction('ops','readwrite'),s=tx.objectStore('ops');
+            await new Promise((ok,bad)=>{tx.oncomplete=ok;tx.onabort=()=>bad(tx.error);s.put(1,'a');s.put(2,'b')});
+            const v=await new Promise((ok,bad)=>{const r=db.transaction('ops').objectStore('ops').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});
+            db.close();return v}""",[1,2])
+
+    def test_37_idb_duplicate_add_specific_abort(self):
+        self.check("""async()=>{const db=await ("""+DB_HELPER+""")();
+            const tx=db.transaction('ops','readwrite'),s=tx.objectStore('ops');let first=false,reason='';
+            await new Promise((ok,bad)=>{tx.onabort=ok;tx.oncomplete=()=>bad(Error('unexpected commit'));
+            s.add(1,'a').onsuccess=()=>first=true;const r=s.add(2,'a');r.onerror=()=>reason=r.error.name});
+            const v=await new Promise((ok,bad)=>{const r=db.transaction('ops').objectStore('ops').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});
+            db.close();return [first,reason,v]}""",[True,"ConstraintError",[]])
+
+    def test_41_combined_panel_lifecycle_cleanup(self):
+        self.check("""async()=>{const bus=new EventTarget();let hits=0,mutations=0,frames=0;
+            for(let i=0;i<20;i++){const c=new AbortController(),e=document.createElement('div');
+                e.className='panel';document.body.append(e);
+                bus.addEventListener('probe',()=>hits++,{signal:c.signal});
+                const o=new MutationObserver(rs=>mutations+=rs.length);o.observe(e,{attributes:true});
+                e.setAttribute('data-open','1');await Promise.resolve();
+                bus.dispatchEvent(new Event('probe'));
+                const raf=requestAnimationFrame(()=>frames++);
+                c.abort();o.disconnect();cancelAnimationFrame(raf);e.remove();
+                e.setAttribute('data-open','0');await Promise.resolve()}
+            bus.dispatchEvent(new Event('probe'));
+            await new Promise(ok=>requestAnimationFrame(ok));
+            return [hits,mutations,frames,document.querySelectorAll('.panel').length]}""",[20,20,0,0])
+
+    def test_42_combined_panel_lifecycle_missing_cleanup(self):
+        self.check("""async()=>{const bus=new EventTarget();let hits=0,mutations=0,frames=0;
+            const observers=[];
+            for(let i=0;i<20;i++){const e=document.createElement('div');
+                e.className='panel';document.body.append(e);
+                bus.addEventListener('probe',()=>hits++);
+                const o=new MutationObserver(rs=>mutations+=rs.length);o.observe(e,{attributes:true});observers.push(o);
+                e.setAttribute('data-open','1');await Promise.resolve();
+                bus.dispatchEvent(new Event('probe'));
+                requestAnimationFrame(()=>frames++);
+                e.setAttribute('data-open','0');await Promise.resolve()}
+            bus.dispatchEvent(new Event('probe'));
+            await new Promise(ok=>requestAnimationFrame(ok));
+            observers.forEach(o=>o.disconnect());
+            return [hits,mutations,frames,document.querySelectorAll('.panel').length]}""",[230,40,20,20])
+
+    def test_44_idb_serialized_read_modify_write(self):
+        self.check("""async()=>{const db=await ("""+DB_HELPER+""")();
+            function inc(){return new Promise((ok,bad)=>{const tx=db.transaction('ops','readwrite'),s=tx.objectStore('ops');
+                tx.oncomplete=ok;tx.onabort=()=>bad(tx.error);
+                const r=s.get('counter');r.onsuccess=()=>s.put((r.result??0)+1,'counter')})}
+            await Promise.all([inc(),inc()]);
+            const v=await new Promise((ok,bad)=>{const r=db.transaction('ops').objectStore('ops').get('counter');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});
+            db.close();return v}""",2)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
