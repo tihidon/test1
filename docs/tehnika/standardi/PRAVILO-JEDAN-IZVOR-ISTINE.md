@@ -88,7 +88,7 @@ Status: ZADRŽI ZA QA. Proširenje postojećeg SSOT-a, SC-A02 i SC-RAD-01, a ne 
 |---|---|---|
 | Runtime, ekonomija, save, render, input, UI, CSS | postojeći vlasnici u gornjoj tabeli, SC-A02/PL-01/PW-01 | modularni potrošači, nezavisni oracle, izvedeni cache i legitimna asinhronost |
 | Build, hosting, storage, CI, sigurnost | postojeći build/publish ugovor, SC-INTEGRITY-01, SC-PMV-01 | odobreni hosting adapteri, trusted read-only provera nasuprot nepoverljivom candidate CI-ju, backup i recovery |
-| QA, evidencija, agenti i dokumentacija | SC-DEC-01, SC-REL-01, SC-BEH-01, DOC-VER-01, postojeći katalog i standardi | odvojeni originalni dokazi, nezavisni pregled, zamrznuti istorijski checkout, referenca/indeks |
+| QA, evidencija, agenti i dokumentacija | SC-DEC-01, SC-REL-01, SC-BEH-01, DOC-VER-01, postojeći katalog i standardi | odvojeni originalni dokazi, interna provera dokaza prema SC-DEC-01, zamrznuti istorijski checkout, referenca/indeks |
 | Vizuelni identitet, marketing, pravna i poslovna oblast | utvrđeni postojeći vlasnik dizajna, ekonomije, analitike, odluke ili primenljivog izvora; SC-KG-01 | varijante kreativnog koncepta, različite tržišne obaveze, originalni spoljni izvori i nezavisne analize |
 
 Zabranjen je neodobren konkurentski autoritet, ne opravdana odvojenost kontrola. Zamrznuta QA baza nije izvor novih pravila: primena prema [SC-INTEGRITY-01 §8](SC-INTEGRITY-01-ZASTITA-INTEGRITETA-PROJEKTA.md#8-qa-freeze-01--zamrznuta-baza-eksperimenata-kandidat-27112026). Ne koristiti SSOT kao izgovor za gašenje interne D7 provere, trusted preflight-a, backup-a ili bezbednosne izolacije.
