@@ -158,7 +158,7 @@ function runMutations(){
 }
 function runPilot(){
   const checks=runSuite(),mutations=runMutations();
-  return {scope:"synthetic E0 v0.2 only",checks,mutations,summary:{checks:checks.length,passed:checks.filter(c=>c.pass).length,mutations:mutations.length,killed:mutations.filter(m=>m.killed).length},qualification:"BLOCKED: no actual independent review or ACL proof; never issues certificate"};
+  return {scope:"synthetic E0 v0.2 only",checks,mutations,summary:{checks:checks.length,passed:checks.filter(c=>c.pass).length,mutations:mutations.length,killed:mutations.filter(m=>m.killed).length},qualification:"BLOCKED: no actual internal evidence review or ACL proof; never issues certificate"};
 }
 if(typeof module!=="undefined")module.exports={makeRules,runSuite,runMutations,runPilot};
 if(typeof require!=="undefined"&&typeof module!=="undefined"&&require.main===module){const r=runPilot();console.log(JSON.stringify(r,null,2));if(r.summary.checks!==r.summary.passed||r.summary.mutations!==r.summary.killed)process.exitCode=1;}
