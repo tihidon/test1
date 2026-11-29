@@ -1,5 +1,5 @@
 """Open training pilot: Chromium primitives, not Snail City gameplay or agent evaluation.
-20 predeclared positive/negative controls. Separate fresh context per case.
+Sequential predeclared positive/negative controls. Separate fresh context per case.
 Uses the existing pinned CI browser and no additional dependencies.
 """
 import json
@@ -297,6 +297,93 @@ class CodeHealthBrowserPilot(unittest.TestCase):
             await Promise.all([inc(),inc()]);
             const v=await new Promise((ok,bad)=>{const r=db.transaction('ops').objectStore('ops').get('counter');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});
             db.close();return v}""",2)
+
+    def test_45_css_size_is_not_drawing_buffer_size(self):
+        self.check("""()=>{const c=document.createElement('canvas');c.width=40;c.height=20;c.style.cssText='width:20px;height:10px';document.body.append(c);const r=c.getBoundingClientRect();return [r.width,r.height,c.width,c.height]}""", [20, 10, 40, 20])
+
+    def test_46_canvas_state_restore(self):
+        self.check("""()=>{const c=document.createElement('canvas');const g=c.getContext('2d');g.save();g.translate(5,7);g.globalAlpha=.5;const a=g.getTransform();g.restore();const b=g.getTransform();return [a.e,a.f,b.e,b.f,g.globalAlpha]}""", [5, 7, 0, 0, 1])
+
+    def test_47_canvas_alpha_not_opaque(self):
+        self.check("""()=>{const c=document.createElement('canvas');c.width=2;c.height=1;const g=c.getContext('2d');g.fillStyle='red';g.fillRect(0,0,1,1);return Array.from(g.getImageData(0,0,2,1).data)}""", [255, 0, 0, 255, 0, 0, 0, 0])
+
+    def test_48_png_decode_and_pixels(self):
+        self.check("""async ()=>{const c=document.createElement('canvas');c.width=2;c.height=1;const g=c.getContext('2d');g.fillStyle='rgb(0,128,255)';g.fillRect(0,0,2,1);const img=new Image();img.src=c.toDataURL('image/png');await img.decode();g.clearRect(0,0,2,1);g.drawImage(img,0,0);return [img.naturalWidth,img.naturalHeight,...g.getImageData(0,0,1,1).data]}""", [2, 1, 0, 128, 255, 255])
+
+    def test_49_invalid_png_decode_specific_failure(self):
+        self.check("""async ()=>{const img=new Image();img.src='data:image/png;base64,AA==';try{await img.decode();return 'unexpected success'}catch(e){return [e.name,img.naturalWidth]}}""", ["EncodingError", 0])
+
+    def test_50_image_bitmap_close_releases_handle(self):
+        self.check("""async ()=>{const c=document.createElement('canvas');c.width=2;c.height=3;const b=await createImageBitmap(c);const a=[b.width,b.height];b.close();return [...a,b.width,b.height]}""", [2, 3, 0, 0])
+
+    def test_51_object_url_revoke_with_positive_control(self):
+        self.check("""async ()=>{const url=URL.createObjectURL(new Blob(['fixture'],{type:'text/plain'}));const text=await (await fetch(url)).text();URL.revokeObjectURL(url);let reason;try{await fetch(url);reason='unexpected success'}catch(e){reason=e.name}return [text,reason]}""", ["fixture", "TypeError"])
+
+    def test_52_cache_namespace_and_missing_key(self):
+        self.check("""async ()=>{const a=await caches.open('qa-a'),b=await caches.open('qa-b');await a.put('/asset',new Response('a'));await b.put('/asset',new Response('b'));const x=await (await a.match('/asset')).text(),y=await (await b.match('/asset')).text();return [x,y,(await a.match('/missing'))===undefined]}""", ["a", "b", True])
+
+    def test_53_http_error_is_a_resolved_fetch(self):
+        self.ctx.route("**/fixture-404", lambda r: r.fulfill(status=404, content_type="text/plain", body="fixture missing"))
+        self.check("""async ()=>{const r=await fetch('/fixture-404');return [r.status,r.ok,await r.text()]}""", [404, False, "fixture missing"])
+
+    def webgl_check(self, body, expected, extension=None):
+        # Capability is checked in the same context as the assertion.
+        # Missing WebGL/extension is a reported skip, never a passed GPU test.
+        available=self.page.evaluate("""()=>{const c=document.createElement('canvas');
+            c.width=4;c.height=4;document.body.append(c);window.qaGL=c.getContext('webgl',{preserveDrawingBuffer:true});
+            return Boolean(window.qaGL)}""")
+        if not available:
+            self.skipTest("BLOCKED: WebGL unavailable on this CI runner")
+        if extension and not self.page.evaluate("(name)=>Boolean(window.qaGL.getExtension(name))",extension):
+            self.skipTest("BLOCKED: "+extension+" unavailable")
+        self.check("async()=>{const gl=window.qaGL;"+body+"}", expected)
+
+    def test_54_webgl_clear_readback(self):
+        self.webgl_check("""gl.clearColor(1,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
+            const p=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,p);
+            return [Array.from(p),gl.getError()]""",[[255,0,0,255],0])
+
+    def test_55_webgl_resize_requires_explicit_viewport_update(self):
+        self.webgl_check("""const c=gl.canvas;gl.viewport(0,0,4,4);c.width=8;c.height=6;
+            const before=Array.from(gl.getParameter(gl.VIEWPORT));gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
+            return [before,Array.from(gl.getParameter(gl.VIEWPORT)),gl.drawingBufferWidth,gl.drawingBufferHeight]""",
+            [[0,0,4,4],[0,0,8,6],8,6])
+
+    def test_56_webgl_texture_lifecycle(self):
+        self.webgl_check("""const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([1,2,3,255]));
+            const before=gl.isTexture(t);gl.bindTexture(gl.TEXTURE_2D,null);gl.deleteTexture(t);
+            return [before,gl.isTexture(t),gl.getError()]""",[True,False,0])
+
+    def test_57_webgl_buffer_lifecycle(self):
+        self.webgl_check("""const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+            gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,1]),gl.STATIC_DRAW);
+            const size=gl.getBufferParameter(gl.ARRAY_BUFFER,gl.BUFFER_SIZE),before=gl.isBuffer(b);
+            gl.bindBuffer(gl.ARRAY_BUFFER,null);gl.deleteBuffer(b);
+            return [size,before,gl.isBuffer(b),gl.getError()]""",[16,True,False,0])
+
+    def test_58_webgl_framebuffer_attachment_control(self):
+        self.webgl_check("""const f=gl.createFramebuffer(),t=gl.createTexture();
+            gl.bindFramebuffer(gl.FRAMEBUFFER,f);const empty=gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+            gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,2,2,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+            const full=gl.checkFramebufferStatus(gl.FRAMEBUFFER);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+            gl.deleteFramebuffer(f);gl.deleteTexture(t);
+            return [empty===gl.FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT,full===gl.FRAMEBUFFER_COMPLETE,gl.getError()]""",
+            [True,True,0])
+
+    def test_59_webgl_shader_valid_and_invalid(self):
+        self.webgl_check("""const a=gl.createShader(gl.VERTEX_SHADER),b=gl.createShader(gl.VERTEX_SHADER);
+            gl.shaderSource(a,'void main(){gl_Position=vec4(0.0,0.0,0.0,1.0);}');gl.compileShader(a);
+            gl.shaderSource(b,'not valid GLSL');gl.compileShader(b);
+            const result=[gl.getShaderParameter(a,gl.COMPILE_STATUS),gl.getShaderParameter(b,gl.COMPILE_STATUS),
+                Boolean(gl.getShaderInfoLog(b))];gl.deleteShader(a);gl.deleteShader(b);return result""",
+            [True,False,True])
+
+    def test_60_webgl_context_loss_event(self):
+        self.webgl_check("""return await new Promise((ok,bad)=>{const timer=setTimeout(()=>bad(Error('loss event timeout')),2000);
+            gl.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();clearTimeout(timer);ok(gl.isContextLost())},{once:true});
+            gl.getExtension('WEBGL_lose_context').loseContext()})""", True, extension="WEBGL_lose_context")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
