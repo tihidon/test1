@@ -107,3 +107,6 @@ Za Playwright, Android, Lighthouse, migraciju PWA sejva, pristupačnost i intern
 ## SSOT, QA-FREEZE i SC-EEG-01 — kandidati
 
 [SSOT-01–08](docs/tehnika/standardi/PRAVILO-JEDAN-IZVOR-ISTINE.md), [SC-INTEGRITY-01 §8](docs/tehnika/standardi/SC-INTEGRITY-01-ZASTITA-INTEGRITETA-PROJEKTA.md) i [SC-BEH-01](docs/tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md) čuvaju predloge #81/#82 i postojeći SC-TEAM-005/SC-REPORT-01 iz #95. Interni D7, D8 vlasnika i SC-KG-01 ostaju. Dokumentacioni kandidati, ne potvrda izvršnog enforcement-a.
+
+## Primena promena kroz ceo sistem
+Za svaku materijalnu odobrenu promenu Coordinator primenjuje [postupak primene kroz ceo sistem](docs/tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md#primena-odobrene-promene-kroz-ceo-sistem). Pronalazi sve zavisne potrošače, evidentira i proverava stvarnu primenu prema SC-DEC-01; bez potvrde svih potrebnih lokacija ne proglašava celokupnu primenu završenom.
