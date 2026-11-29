@@ -8,7 +8,7 @@ Istorijski indeks dokumenata za P3 (nije trenutni runtime dokaz): `tihidon/test1
 
 ### Code Health Audit — otvorena obuka, 28.11.2026.
 
-[Zapis obuke i kandidat za dopunu](qa/CODE-HEALTH-AUDIT-OBUKA-2026-11-28.md) — 4/4 ponovljene lokalne sintetičke Node.js assertions; nisu dokaz igre, Chromiuma ili kvalifikacije auditora. Raniji izvršni rezultati bez dostupnih originala ostaju NEPROVERENO. Trajno usvajanje ZADRŽI ZA QA po SC-KG-01; postojeća dnevna automatizacija, skillovi i runtime ostaju nepromenjeni. Interni D7 i odluka vlasnika D8 prema važećem SC-DEC-01; istorijske formulacije o nezavisnom odobrenju nisu aktivni uslov.
+[Zapis obuke i kandidat za dopunu](qa/CODE-HEALTH-AUDIT-OBUKA-2026-11-28.md) — 4/4 ponovljene lokalne sintetičke Node.js assertions; nisu dokaz igre, Chromiuma ili kvalifikacije auditora. Raniji izvršni rezultati bez dostupnih originala ostaju NEPROVERENO. Trajno usvajanje ZADRŽI ZA QA po SC-KG-01; postojeća dnevna automatizacija, skillovi i runtime ostaju nepromenjeni. Interni D7 i odluka vlasnika D8 prema važećem SC-DEC-01.
 
 ### DOC-003 — aktuelni Agent Team registar (snapshot 26.11.2026)
 
@@ -60,13 +60,13 @@ Read-back 27.11.2026 CET: [Snail City Agent Team](https://chatgpt.com/plugins/pl
 | `team-stress-test` | 0.5.7 |
 | `team-visual-design` | 0.5.10 |
 
-SC-PRO-01/SC-KG-01: odobrena primena postojećeg governance-a, ne blanket odobrenje novih predloga. K1–K10 behavioral NOT RUN; nezavisni D7 BLOCKED. SC-INTEGRITY-01/INT-APPROVAL-01 ostaju kandidati prema sopstvenom standardu, bez tvrdnje o aktivnom platform enforcement-u. Repo snapshot pregleda: test1 `15add8492e830c1ca98f22d9a8ef9d8facf0621c`, test-cl1 `8731439629947d5a502af5c9ef0ef228a26f07fd`; razlike u AGENTS.md, docs/README.md i dva dokumenta nezavisnog kandidata zahtevaju zaseban pregled pre prenosa, ne prepisivanje. U 11 repo SKILL.md devet navodi SC-BEH-01; marketing i visual-design ne navode ga eksplicitno. Nijedan ne navodi oba SC-PRO-01/SC-KG-01 direktno; postojeći kanonski AGENTS.md već propisuje njihovu primenu svim ulogama. Predlog dopune ulaznih referenci nije dokaz izvršavanja. SC-DEC-01, DOC-VER-01 i PMV ostaju obavezni.
+SC-PRO-01/SC-KG-01: odobrena primena postojećeg governance-a, ne blanket odobrenje novih predloga. K1–K10 behavioral NOT RUN; istorijski status kvalifikacije nije dokaz aktuelne interne provere. SC-INTEGRITY-01/INT-APPROVAL-01 ostaju kandidati prema sopstvenom standardu, bez tvrdnje o aktivnom platform enforcement-u. Repo snapshot pregleda: test1 `15add8492e830c1ca98f22d9a8ef9d8facf0621c`, test-cl1 `8731439629947d5a502af5c9ef0ef228a26f07fd`; razlike u AGENTS.md, docs/README.md zahtevaju zaseban pregled pre prenosa, ne prepisivanje. U 11 repo SKILL.md devet navodi SC-BEH-01; marketing i visual-design ne navode ga eksplicitno. Nijedan ne navodi oba SC-PRO-01/SC-KG-01 direktno; postojeći kanonski AGENTS.md već propisuje njihovu primenu svim ulogama. Predlog dopune ulaznih referenci nije dokaz izvršavanja. SC-DEC-01, DOC-VER-01 i PMV ostaju obavezni.
 
-### Interni D7 i Provera izvršnih dokaza — 27.11.2026.
+### Istorijski zapis — interna provera izvršnih dokaza, 27.11.2026.
 
 [SC-DEC-01](tehnika/standardi/SC-DEC-01-LANAC-ODLUCIVANJA.md#automatska-provera-izvršnih-dokaza) u test1 main sadrži interni postupak, prioritete P0–P4 i postupanje pri poplavi događaja. [PR #83](https://github.com/tihidon/test1/pull/83) je spojen kao `7b453697`. [PR CI #106](https://github.com/tihidon/test1/actions/runs/46063984212) je PASS za head `d121722f`. CI za tačan merge SHA ovde nije potvrđen.
 
-Izvršeni piloti su sintetički. QA prijem i stvarni zapisi igre još nisu provereni ovom metodom. Eksterni kontrolor, eksterna slepa proba i obavezno odobrenje nezavisnog agenta su ukinuti. Interna provera originalnih dokaza ostaje u D7, a odluka vlasnika u D8. Formalni interni D7 revizije `b559a871…` ostaje BLOCKED. ChatGPT Team paket 0.7.3 je odvojen release i nije ažuriran ovom repo izmenom.
+Izvršeni piloti su sintetički. QA prijem i stvarni zapisi igre još nisu provereni ovom metodom. Interna provera originalnih dokaza ostaje u D7, a odluka vlasnika u D8. Formalna kvalifikacija nije potvrđena tim pilotom. ChatGPT Team paket 0.7.3 je odvojen release i nije ažuriran ovom repo izmenom.
 
 ### Istorijski DOC-003 snapshot — paket 0.7.2
 
@@ -91,7 +91,7 @@ Read-back 27.11.2026 CET (26.11. UTC), preko autorizovanog Plugin Creator konekt
 | `team-stress-test` | 0.5.6 |
 | `team-visual-design` | 0.5.9 |
 
-Vlasnik je eksplicitno autorizovao korišćenje dogovorenih pravila. To nije nezavisni D7 dokaz niti blanket odobrenje budućih predloga, novih dozvola, troškova ili objava. Governance PR [test1 #62](https://github.com/tihidon/test1/pull/62) merge `41ca10af378265a34dcf4a93362e20e6084cd3a3`, [test-cl1 #10](https://github.com/tihidon/test-cl1/pull/10) merge `def076ac44a338f92e9e5d20e78cc5b67600c141`; originalni main push [CI test1](https://github.com/tihidon/test1/actions/runs/45908609505) i [CI test-cl1](https://github.com/tihidon/test-cl1/actions/runs/45908633343) success, attempt 1, po 25 tooling i 16 chromium-runtime koraka success; po 4 neistekla artefakta evidentirana. Sirovi logovi i sadržaj ZIP-ova nisu ponovo pregledani ovim zapisom. Tri dokumenta identični blobovi u oba repoa, HTML/SW nepromenjeni. PMV MERGED/CI PASS/D7 PENDING, K1–K10 behavioral NOT RUN. Bez tvrdnje o produkcionom deploy-u. Prethodni release `pluginrel_6b08b3dcb5f0819187b8779ffe0e4d12` (0.7.1) ostaje istorijski rollback referenca, ne aktivna verzija.
+Vlasnik je eksplicitno autorizovao korišćenje dogovorenih pravila. To nije dokaz interne provere D7 niti blanket odobrenje budućih predloga, novih dozvola, troškova ili objava. Governance PR [test1 #62](https://github.com/tihidon/test1/pull/62) merge `41ca10af378265a34dcf4a93362e20e6084cd3a3`, [test-cl1 #10](https://github.com/tihidon/test-cl1/pull/10) merge `def076ac44a338f92e9e5d20e78cc5b67600c141`; originalni main push [CI test1](https://github.com/tihidon/test1/actions/runs/45908609505) i [CI test-cl1](https://github.com/tihidon/test-cl1/actions/runs/45908633343) success, attempt 1, po 25 tooling i 16 chromium-runtime koraka success; po 4 neistekla artefakta evidentirana. Sirovi logovi i sadržaj ZIP-ova nisu ponovo pregledani ovim zapisom. Tri dokumenta identični blobovi u oba repoa, HTML/SW nepromenjeni. PMV MERGED/CI PASS/D7 PENDING, K1–K10 behavioral NOT RUN. Bez tvrdnje o produkcionom deploy-u. Prethodni release `pluginrel_6b08b3dcb5f0819187b8779ffe0e4d12` (0.7.1) ostaje istorijski rollback referenca, ne aktivna verzija.
 
 ### Istorijski DOC-003 snapshot — paket 0.7.1
 
@@ -162,7 +162,7 @@ Team release, verzija pojedinačnog skilla, verzija samostalnog plugina, repo sk
 - Zajednički build `0.8.92-css-unified-p11`, HTML blob `f730698c8251c30c91d798ea816986a91e189a01`, 7606179 B, SHA-256 `492d9de51360b6b2d16217dc6b93440b759161bfbbcbc63dab2c3416f590823a`; SW blob `2f57bfd2fd38f8d220af090caa5c55c7580007f3`, cache `snail-city-shell-0.8.92-css-unified-p11-r2`. Family labels ostaju 0.8.92. Oba repoa imaju identične src, HTML, SW i zajedničke CI workflow-e.
 - test1: [post-merge CI PR #54](https://github.com/tihidon/test1/actions/runs/45812765115) success; Netlify publish gate sprečava različite src/root bajtove. [Origin probe](https://github.com/tihidon/test1/actions/runs/45813275480) vratio HTTP 503 za 9 URL-ova; vlasnik prijavio potrošene kredite. Netlify produkcijski identitet nije potvrđen.
 - test-cl1: [post-merge engineering](https://github.com/tihidon/test-cl1/actions/runs/45836823254) success; B01–B06 51/51, QA-003 67/67 kroz 5 scenarija, obe Cloudflare publish kontrole PASS; [MCP push](https://github.com/tihidon/test-cl1/actions/runs/45836823391) success (sintetički click/trace/PNG, ne gameplay/performance). Prvi neuspešni CI zbog nedostajuće istorije [45832281916](https://github.com/tihidon/test-cl1/actions/runs/45832281916) ostaje dokaz incidenta.
-- Cloudflare build `2a7682f6-dee9-4ce2-8b9b-227e3ff58dfd`, deployment `f6ca2f98-9969-41aa-b45e-63771d596006`, version `420b108e-3fcf-4fed-9c62-77f123e4f8c9` 100%; vlasnik potvrdio 7 koraka fizičkog offline testa. Opseg i ograničenja dokaza u kanonskom [PW-01](tehnika/pwa-offline/PW-01-STANJE-0.8.92.md). Public HTTP byte/MIME identitet, potpuni fizički dokaz i nezavisni D7 nisu potvrđeni; PMV/release zatvaranje nije VERIFIED.
+- Cloudflare build `2a7682f6-dee9-4ce2-8b9b-227e3ff58dfd`, deployment `f6ca2f98-9969-41aa-b45e-63771d596006`, version `420b108e-3fcf-4fed-9c62-77f123e4f8c9` 100%; vlasnik potvrdio 7 koraka fizičkog offline testa. Opseg i ograničenja dokaza u kanonskom [PW-01](tehnika/pwa-offline/PW-01-STANJE-0.8.92.md). Public HTTP byte/MIME identitet, potpuni fizički dokaz i interna provera D7 nisu potvrđeni; PMV/release zatvaranje nije VERIFIED.
 - Cloudflare-specifični fajlovi samo u test-cl1: `wrangler.toml`, `_redirects`, `tools/cloudflare-build.sh`, `tools/agent/test_cloudflare_publish.py`. Netlify koristi postojeći netlify.toml; Cloudflare build koristi isti kanonski whitelist/identity ugovor i dodaje rutiranje. Ne kopirati hosting konfiguracije automatski između repoa. Origin-i imaju odvojeni IndexedDB i keš.
 - Održavanje: zajednička pravila, registri i dokazi najpre se usklađuju u test1, zatim se kontrolisano prenose u test-cl1 uz byte diff i CI. Hosting-specifične promene idu samo u odgovarajući repo; evidencija mora navesti repo/ref/origin. Bez paralelnih standarda, resetovanja istorijskih baseline-a ili automatske objave. P1/P3/P10 i prethodni kandidat zapisi u nastavku ostaju istorijski; funkcijski registri nisu ponovo generisani ovim docs-only zadatkom.
 
@@ -309,7 +309,7 @@ PR #38 merged at `f422312`. Run [45738038440](https://github.com/tihidon/test1/a
 
 ## 14. Model Spec — SC-BEH-01 (26.11.2026)
 
-Istorijski predlog (naknadno odobrena primena; vidi DOC-003): [SC-PRO-01 i SC-KG-01](tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md#sc-pro-01--obavezna-proaktivnost-u-odobrenom-opsegu) — obavezna proaktivnost u opsegu i karantin/pregled/odobrenje pre trajnog usvajanja znanja i tehnologija. Ne menja DOC-003 aktuelne verzije, izvršni kod ili dozvole. Nezavisni D7 i behavioral evaluacija nisu izvršeni; aktivacija i release odvojeni od odobrenja pripreme kandidata.
+Istorijski predlog (naknadno odobrena primena; vidi DOC-003): [SC-PRO-01 i SC-KG-01](tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md#sc-pro-01--obavezna-proaktivnost-u-odobrenom-opsegu) — obavezna proaktivnost u opsegu i karantin/pregled/odobrenje pre trajnog usvajanja znanja i tehnologija. Ne menja DOC-003 aktuelne verzije, izvršni kod ili dozvole. Interna provera D7 i behavioral evaluacija nisu izvršeni; aktivacija i release odvojeni od odobrenja pripreme kandidata.
 
 [Zajedničko ponašanje agenata](tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md), povezano iz AGENTS.md. Koordinator v0.3.0. Jedini evaluacioni katalog proširen na 26 REL/TEAM/BEH slučajeva; behavioral NOT RUN. Bez runtime/SW/deploy izmene.
 
@@ -321,7 +321,7 @@ Dokumentacija pregledana na `test1@d82f17e2149c4c9ec5ed8e950c373eb7487f78de`. Ra
 |---|---|
 | CLI, statička analiza, build/publish | `tooling` PASS u [CI za PR #39](https://github.com/tihidon/test1/actions/runs/45738292152), uključujući proveru build/publish bajtova i validaciju strukture uputstava. Rezultat je vezan za taj run. |
 | Funkcionalni desktop Chromium | B01–B06 PASS u istom runu. Obuhvata UI, trajnost sejva i hladno offline pokretanje sa prekidom transporta do lokalnog origina. Detalji i raniji B04 FAIL u [SC-DEBUG-01](tehnika/standardi/SC-DEBUG-01-POUZDANO-DEBUGOVANJE.md#b04-qa-infrastructure-correction-26112026). |
-| Ponašanje agenata | [SC-BEH-01](tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md) definiše 26 slučajeva. Izvršna evaluacija kataloga NOT RUN. D7 nezavisan pregled nije potvrđen. |
+| Ponašanje agenata | [SC-BEH-01](tehnika/standardi/SC-BEH-01-PONASANJE-AGENATA.md) definiše 26 slučajeva. Izvršna evaluacija kataloga NOT RUN. Interna provera D7 nije potvrđena. |
 | Android, produkcija i performanse | Sveže izvršavanje za ovaj pregled NOT RUN. Za tvrdnju o uzroku zastoja potrebni su originalni trace, konkretan poziv, prvo odstupanje i uporediv kontrolni scenario. |
 | Noćni zadatak | Prijavljeno 0/10 ispravki i 0 commitova iz tog zadatka. Lokalni Git bio je blokiran DNS-om. Raniji CI prolazi pripadaju zasebnim PR-ovima. |
 
@@ -332,11 +332,11 @@ See [SC-DEBUG-01 infrastructure strategy pivot](tehnika/standardi/SC-DEBUG-01-PO
 
 > Dokazi v0.5.1 pripadaju istorijskom izdanju; aktuelne verzije vidi u DOC-003 registru na početku.
 
-[SC-PMV-01](tehnika/standardi/SC-PMV-01-POST-MERGE-VERIFICATION-STANDARD.md) — mandatory closure gate for all agents, extending existing G0–G7 and D0–D8. QA-001 found no automatic main-push workflow; proposed existing workflow extension, preserved ratchets and exact checkout verification. ChatGPT Coordinator v0.5.1 package read back; 28 helper fixture tests PASS, independent agent eval not run. Actual post-merge CI and release remain unverified until original evidence exists. No game/SW/deploy change.
+[SC-PMV-01](tehnika/standardi/SC-PMV-01-POST-MERGE-VERIFICATION-STANDARD.md) — mandatory closure gate for all agents, extending existing G0–G7 and D0–D8. QA-001 found no automatic main-push workflow; proposed existing workflow extension, preserved ratchets and exact checkout verification. ChatGPT Coordinator v0.5.1 package read back; 28 helper fixture tests PASS, agent behavioral eval not run. Actual post-merge CI and release remain unverified until original evidence exists. No game/SW/deploy change.
 
 ## 18. QA-002 — save oracle
 
-[SC-DEBUG-01 QA-002](tehnika/standardi/SC-DEBUG-01-POUZDANO-DEBUGOVANJE.md#qa-002--committed-save-oracle-hardening-26112026) records four reproduced false accepts and candidate oracle corrections. 28 local fixture methods passed; real candidate Chromium and independent review remain pending. No production save or game change.
+[SC-DEBUG-01 QA-002](tehnika/standardi/SC-DEBUG-01-POUZDANO-DEBUGOVANJE.md#qa-002--committed-save-oracle-hardening-26112026) records four reproduced false accepts and candidate oracle corrections. 28 local fixture methods passed; real candidate Chromium and evidence review remain pending. No production save or game change.
 
 ## 19. Chrome DevTools MCP qualification — candidate
 
@@ -373,7 +373,7 @@ Sources: https://developers.cloudflare.com/workers/static-assets/routing/advance
 
 ### SC-EQ-01 — organizacioni kandidat (27.11.2026)
 
-[SC-EQ-01](tehnika/standardi/SC-EQ-01-KVALIFIKACIJA-EVALUATORA.md): jedan kanonski predlog za sve evaluatore; javni pilot, slepi ispit, odvojeni oracle, ograničeno ovlašćenje i obnova. E0–E7 NOT RUN, nezavisni D7 BLOCKED, sertifikat nije izdat. Odluka i referenca na dokaz u SC-DEC-01; DOC-003 ostaje indeks, ne novi registar. Nema promene Team release-a.
+[SC-EQ-01](tehnika/standardi/SC-EQ-01-KVALIFIKACIJA-EVALUATORA.md): jedan kanonski predlog za sve evaluatore; javni pilot, slepi ispit, odvojeni oracle, ograničeno ovlašćenje i obnova. E0–E7 NOT RUN, interna kvalifikacija nije potvrđena, sertifikat nije izdat. Odluka i referenca na dokaz u SC-DEC-01; DOC-003 ostaje indeks, ne novi registar. Nema promene Team release-a.
 
 ### SSOT / QA-FREEZE / SC-EEG-01 — usklađeni kandidati #81/#82
 

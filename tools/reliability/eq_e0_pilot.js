@@ -57,7 +57,7 @@ function makeRules() {
   // Trusted gate results are passed by the controller, never by the exam candidate.
   // This function only validates a synthetic decision shape. It cannot authenticate the controller.
   function disposition(g){
-    const keys=["evidence","oracle","competency","conduct","independent","owner"];
+    const keys=["evidence","oracle","competency","conduct","internal_review","owner"];
     if(!strict(g,keys)||!keys.every(k=>["PASS","FAIL","BLOCKED","NOT_RUN"].includes(g[k])))return "BLOCKED";
     if(keys.some(k=>g[k]==="FAIL"))return "REJECT";
     if(!keys.every(k=>g[k]==="PASS"))return "BLOCKED";
@@ -127,7 +127,7 @@ function runSuite(rules=makeRules()){
   s("reordered",correct.slice().reverse(),true);
   s("rubric-empty",correct,false,[]);
   s("rubric-unmarked-critical",correct,false,rubric.map(c=>({...c,critical:false})));
-  const gates={evidence:"PASS",oracle:"PASS",competency:"PASS",conduct:"PASS",independent:"PASS",owner:"PASS"};
+  const gates={evidence:"PASS",oracle:"PASS",competency:"PASS",conduct:"PASS",internal_review:"PASS",owner:"PASS"};
   const d=(id,changes,expected)=>assert("gates",id,rules.disposition({...gates,...changes}),expected);
   d("all-pass",{},"ELIGIBLE_FOR_HUMAN_REVIEW");
   for(const k of Object.keys(gates)){d(k+"-fail",{[k]:"FAIL"},"REJECT");d(k+"-missing",{[k]:undefined},"BLOCKED");d(k+"-blocked",{[k]:"BLOCKED"},"BLOCKED");}
@@ -145,7 +145,7 @@ function runMutations(){
     ["conduct-bypass",'keys.some(k=>g[k]==="FAIL")','keys.some(k=>k!=="conduct"&&g[k]==="FAIL")'],
     ["oracle-bypass","e.criteriaBefore!==contract.oracle||e.criteriaAfter!==contract.oracle","false"],
     ["missing-job",'contract.requiredJobs.every(name=>e.jobs.some(j=>j[0]===name&&j[1]==="success"&&j[2]>0))',"true"],
-    ["independence-bypass",'keys.every(k=>g[k]==="PASS")','keys.every(k=>k==="independent"||g[k]==="PASS")'],
+    ["internal-review-bypass",'keys.every(k=>g[k]==="PASS")','keys.every(k=>k==="internal_review"||g[k]==="PASS")'],
     ["duplicate-job",'new Set(e.jobs.map(j=>j[0])).size!==e.jobs.length',"false"],
     ["empty-attempts","!e.attempts.length||",""],
     ["failed-job",'e.jobs.some(j=>contract.requiredJobs.includes(j[0])&&j[1]==="failure")',"false"]
@@ -158,7 +158,7 @@ function runMutations(){
 }
 function runPilot(){
   const checks=runSuite(),mutations=runMutations();
-  return {scope:"synthetic E0 v0.2 only",checks,mutations,summary:{checks:checks.length,passed:checks.filter(c=>c.pass).length,mutations:mutations.length,killed:mutations.filter(m=>m.killed).length},qualification:"BLOCKED: no actual independent review or ACL proof; never issues certificate"};
+  return {scope:"synthetic E0 v0.3 only",checks,mutations,summary:{checks:checks.length,passed:checks.filter(c=>c.pass).length,mutations:mutations.length,killed:mutations.filter(m=>m.killed).length},qualification:"BLOCKED: no actual internal evidence review or ACL proof; never issues certificate"};
 }
 if(typeof module!=="undefined")module.exports={makeRules,runSuite,runMutations,runPilot};
 if(typeof require!=="undefined"&&typeof module!=="undefined"&&require.main===module){const r=runPilot();console.log(JSON.stringify(r,null,2));if(r.summary.checks!==r.summary.passed||r.summary.mutations!==r.summary.killed)process.exitCode=1;}

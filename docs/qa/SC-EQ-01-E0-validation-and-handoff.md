@@ -1,5 +1,7 @@
 # SC-EQ-01 — E0.1–E0.7 validation and handoff (27.11.2026)
 
+> Istorijski tehnički dokaz za tačno navedenu reviziju. Nije aktivan ugovor, zadatak ni uslov za rad. Za važeći postupak primeni SC-DEC-01 i SC-EQ-01. Originalni rezultati ostaju dostupni na izvornom commitu.
+
 Task: owner requested validation of prior work then E0.6/E0.7. One executor (ChatGPT), author of prior pilot and local ACL pilot; not an independent reviewer. Exact candidate: test1 563f52eaf49aa20f07c1ca871faad018ec47445c, source blob fa2ae8dd9292531c84eedaa2ec7e16916c8ccb23, evidence blob 1be7eab892973f5f2c95e8f3241b0cff1f5ee1d2. Prior pilot re-executed from fetched source in ECMAScript tool runtime: 71/71 checks, 11/11 selected mutations detected; check and mutation arrays identical to saved report. This is repeatability, not independent validation. PR #78 remains draft at observed snapshot; CI run 46029720895 tooling and chromium-runtime success, step summaries inspected; no explicit E0 step, raw logs and all attempts not inspected. Review list empty. PR #77 merged c0c12deb34113acb6e57b777566a963037c2cd34; Git compare to main 07b7dcb7e9b6dbe2c42d893af939f43493fffe72: ahead 2, behind 0, merge base equal to merge SHA. Ancestry verified; original post-merge CI still BLOCKED (connector only returns PR runs).
 
 ## E0.6 — actual local filesystem permission pilot
