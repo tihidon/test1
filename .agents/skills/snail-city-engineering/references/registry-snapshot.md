@@ -57,7 +57,6 @@ TypeScript AST i checker, bez izvršavanja aplikacije. Pet izvršnih inline JS b
 | K05 | indexedRepository.commit L5293 i localRepository.commit L5336, app.commit L7167 | namerno različiti slojevi/adapteri, ne dokaz SSOT konflikta | proveriti izbor jednog adaptera i ugovor revizije |
 | K06 | boot L8314–8323 čeka saved/atlas/mapArt u Promise.all | rizik: neuspeh jedne grane sprečava nastavak boot-a | testirati svaku granu i postojeći catch; ne zaključivati uzrok bez trace-a |
 | K07 | scBuildVisualInstances L4526–4532 keš po identitetu objects | rizik stale keša samo ako se niz menja bez invalidacije; nije potvrđen kvar | proveriti sve mutacije i rebuild |
-| K08 | SC-ARCH-01 propisuje web PWA; projektne GML instrukcije za port | razlika platformi, ne kontradikcija koda | ne uvoditi global.game_data/GML alarm u JS aplikaciju |
 
 ## 6. Ručno pregledane ključne funkcije
 Svrha i ugovor su izvedeni iz tela funkcije; testovi su predloženi kriterijumi, nisu izvršeni. Za potpuni read/write audit relevantne funkcije pročitati ceo opseg pre patch-a.

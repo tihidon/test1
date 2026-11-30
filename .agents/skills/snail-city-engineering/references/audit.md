@@ -15,7 +15,6 @@ The earlier standalone ZIP could not be reopened. This is a reconstructed operat
 | Historical split overwrites src | Isolate historical roundtrip |
 | Build output vs published root | Prove byte equality |
 | Old performance reports | Reproduce in current target |
-| GML vs JS | Separate platforms |
 | Repeated unsuccessful agent fix | New evidence; stop after 3 failed attempts |
 | CLI vs actual behavior | Independent agent/runtime QA |
 | Unavailable tools | BLOCKED, not PASS |

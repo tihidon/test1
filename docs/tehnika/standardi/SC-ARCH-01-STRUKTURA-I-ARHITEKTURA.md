@@ -2,7 +2,7 @@
 
 > **Stanje identiteta (25.11.2026):** ovaj dokument navodi p1 (`2d66e55`, `index.html` SHA-256 `c19cc1ac…`). Istorijski snapshot izvršnog koda bio je **p3** (`5b4b030`, SHA `594026b9…`, `VERSION = '0.8.92-css-unified-p3'`). Tvrdnje o proverama u ovom dokumentu važe za p1 i **nisu ponovo proverene na p3 niti P10**. Merodavan izvor je [docs/README.md](https://github.com/tihidon/test1/blob/main/docs/README.md).
 
-> **Izdanje za `tihidon/test1`.** Revizija 1.0 je projektni dokument (24.11.2026) pisan nad ZIP-om 0.8.93; ovde su njegova pravila prenesena, a sve činjenice o kodu (linije, putanje, tabela paketa) **ponovo izmerene nad test1** `main` `2d66e55`, `index.html` SHA-256 `c19cc1ac…`, 25.11.2026. Linije iz 0.8.93 su uklonjene jer ovde ne važe. GameMaker deo je sveden na jednu rečenicu (odluka vlasnika: projekat nema GML koda). Pregled svih dokumenata: [docs/README.md](../../README.md).
+> **Izdanje za `tihidon/test1`.** Revizija 1.0 je projektni dokument (24.11.2026) pisan nad ZIP-om 0.8.93; ovde su njegova pravila prenesena, a sve činjenice o kodu (linije, putanje, tabela paketa) **ponovo izmerene nad test1** `main` `2d66e55`, `index.html` SHA-256 `c19cc1ac…`, 25.11.2026. Linije iz 0.8.93 su uklonjene jer ovde ne važe. Pregled svih dokumenata: [docs/README.md](../../README.md).
 
 **Revizija 1.1 (test1) | 25.11.2026 | Obavezni standard za agente i developere**
 
@@ -177,7 +177,7 @@ Ista logika za prikaz, klik, touch, zoom/pan i potvrdu. Put, ivica, fontana, baz
 
 ## 8. Vreme, scene, trka i borba
 
-Sačuvani realni rokovi i postojeći `settle` su autoritet za inkubaciju, žetvu i resurse; vreme igre u `app` daje `nowBound()` (vidi SC-REND-01 T01 i N01). Animacije, rAF i intervali nisu autoritet offline vremena. Testirati povratak iz trke, zatvaranje, negativno vreme i promenu sata. Scene ulaze/izlaze kroz postojeći `sceneManager`/`app`; suspendovati nerelevantni UI i rad, ne praviti drugi manager. Statistike trke/borbe proizlaze iz stvarnih podataka puža, bez alternativnih tabela. Ne izmišljati nazive funkcija borbe: pronaći ih u kodu. GameMaker pravila ne važe za ovaj build.
+Sačuvani realni rokovi i postojeći `settle` su autoritet za inkubaciju, žetvu i resurse; vreme igre u `app` daje `nowBound()` (vidi SC-REND-01 T01 i N01). Animacije, rAF i intervali nisu autoritet offline vremena. Testirati povratak iz trke, zatvaranje, negativno vreme i promenu sata. Scene ulaze/izlaze kroz postojeći `sceneManager`/`app`; suspendovati nerelevantni UI i rad, ne praviti drugi manager. Statistike trke/borbe proizlaze iz stvarnih podataka puža, bez alternativnih tabela. Ne izmišljati nazive funkcija borbe: pronaći ih u kodu.
 
 <sub>[↑ Sadržaj](#sadržaj)</sub>
 

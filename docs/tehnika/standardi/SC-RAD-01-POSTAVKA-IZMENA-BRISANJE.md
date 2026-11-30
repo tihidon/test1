@@ -198,6 +198,7 @@ git grep -c 'kandidatZaBrisanje' -- index.html  # tek tada 0 znači 0
 - [ ] R05: verzija podignuta na svih šest mesta iz §3 **samo** ako je menjan izvršni kod.
 - [ ] R06/R07: oslobađanje resursa; promena sejva po koracima proširi → prebaci → suzi.
 - [ ] §6: za svako brisanje vrsta, dokaz i kontrolni pogodak.
+- [ ] Uskladi izmenjene standarde u projektnim Sources sa istom revizijom u `tihidon/test1/docs/tehnika/standardi` i uporedi sadržaj pre zatvaranja izmene.
 - [ ] R09: izveštaj u formatu projekta; neprovereno označeno; unos u dokument promena.
 
 <sub>[↑ Sadržaj](#sadržaj)</sub>
@@ -206,8 +207,8 @@ git grep -c 'kandidatZaBrisanje' -- index.html  # tek tada 0 znači 0
 
 Ovo dokument ne menja sam, jer se tiče odluka ili fajlova van ovog PR-a.
 
-1. **Preneti SC-AGENT-01, SC-ARCH-01 i SC-FUNC-01 u repo** (ili ih zameniti). Sada ih agent iz repoa ne vidi, a SC-CODE-01 i ovaj dokument se na njih pozivaju. SC-AGENT-01 §13 još sadrži GameMaker pravila (`instance_exists`, Clean Up), iako projekat nema GML.
-2. **Uputstva projekta** pominju `APP_VER`, `tt()` i GML pravila (`global.game_data`, `alarm[]`, `buffer_save`), koji u kodu ne postoje; „build tag“ u test1 postoji (`build:` u `#sc-startup-trace`, ispravka 25.11.2026). Predlog: zameniti stvarnim tačkama iz §3 i izbaciti GML deo.
+1. **SC-AGENT-01, SC-ARCH-01 i SC-FUNC-01** dostupni su u ovom direktorijumu.
+2. **Izvršni identitet** proverava se prema stvarnim tačkama iz §3, uključujući build tag u `#sc-startup-trace`.
 3. **„Tri dnevna prolaza“ u PL-01** nije proverljiv korak i agent ga ne može izvršiti. Predlog: zameniti kontrolnom listom iz §7. Nije menjano bez pitanja.
 4. **CI:** `verify_edit.py`, ratchet i `node --test` kao obavezne provere na PR. Zahteva izmenu workflow-a, pa ide u zaseban PR.
 5. **SC-CODE-01 ima status „PREDLOG“, a spojen je u `main` (PR #10).** Potvrditi da li je usvojen.

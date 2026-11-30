@@ -31,7 +31,7 @@ Kad se dokument i kod ne slažu, važi kod; neslaganje se upisuje, ne rešava pr
 
 | Dokument | Oblast | Vrsta i izvor | Provera prema test1 |
 |---|---|---|---|
-| [SC-AGENT-01](./tehnika/standardi/SC-AGENT-01-OBAVEZNI-STANDARD-AGENATA.md) | postupak rada agenata, QA gate | izdanje za test1; projekat (rev. 1.0, 0.8.93) | identitet buildova, lista brzina, CSS blok, ikonice ispravljeni; GML deo uklonjen |
+| [SC-AGENT-01](./tehnika/standardi/SC-AGENT-01-OBAVEZNI-STANDARD-AGENATA.md) | postupak rada agenata, QA gate | izdanje za test1; projekat (rev. 1.0, 0.8.93) | identitet buildova, lista brzina, CSS blok, ikonice ispravljeni |
 | [SC-ARCH-01](./tehnika/standardi/SC-ARCH-01-STRUKTURA-I-ARHITEKTURA.md) | struktura fajlova i modula, PWA slojevi | izdanje za test1; projekat (rev. 1.0, 0.8.93) | stablo, `_headers`, linije 17 modula, `sw.js` vrednosti i tabela paketa izmereni nad test1 |
 | [SC-FUNC-01](./tehnika/standardi/SC-FUNC-01-REGISTAR-FUNKCIJA-I-POZIVA.md) | registar funkcija, K01–K08 | izdanje za test1; projekat (rev. 1.0, 0.8.93) | registar regenerisan (983 čvora); K01, K02 ne važe za test1, K03–K08 potvrđeni |
 | [SSOT — jedan izvor istine](./tehnika/standardi/PRAVILO-JEDAN-IZVOR-ISTINE.md) | vlasnici podataka | kopija; `snail-city-test@1e3258f` | svih 19 vlasnika postoji; red verzije dopunjen |
