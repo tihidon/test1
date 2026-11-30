@@ -33,6 +33,15 @@ Read-back 30.11.2026: [Snail City Agent Team](https://chatgpt.com/plugins/plugin
 | `team-stress-test` | 0.5.10 |
 | `team-visual-design` | 0.5.15 |
 
+#### Samostalni profili
+
+Identitet pročitan 30.11.2026. Izvor u okruženju su korisnički skillovi. Oba su bez deklarisanog semantičkog broja verzije, pa je identitet sadržaja zabeležen kao SHA-256 datoteke `SKILL.md`.
+
+| Profil | Namena | SHA-256 |
+|---|---|---|
+| `trenning-agent` | Istražuje i predaje obuku timu | `3d6f4079a025960af3b48fd84324d4d53cca32064e13acdf3d205b5805566717` |
+| `snail-city-d7-controller` | Vodi internu kvalifikaciju evaluatora po SC-DEC-01 i SC-EQ-01 | `b8516c137bc781b48e86c9afd76c5fc91a8c2e8ba47b8d22423c9f138932d79d` |
+
 ### Istorijski DOC-003 snapshot — paket 0.7.19
 
 Read-back 29.11.2026: [Snail City Agent Team](https://chatgpt.com/plugins/plugins_6b07821ba2488191803130852db1560a) **0.7.19**, release `pluginrel_6b0c86e2725881919dd28562f443d25d`, USER/PRIVATE. Oba manifesta potvrđena, 37/37 fajlova ponovo pročitano, 19/19 izmenjenih fajlova odgovara kandidatu, 16/16 profila referencira zajednički behavior.md i sadrži samo važeći interni postupak provere dokaza. Zajednički vodič upućuje na sistemsku primenu promena uključujući razvoj igre (test1 #106, `ec1db4d13171eea5cab2d6dfb96bbecc2348f523`; test-cl1 #20, `db73083309c883f361b8f3af48122e01a73acbe5`). Zasebni [Defensive Auditor](https://chatgpt.com/plugins/plugins_6b09efdf3dd88191a86ccd61374c07ae) **0.1.13**, release `pluginrel_6b0c83a87ae48191940a599911a2f98b`, USER/PRIVATE, 5/5 fajlova pročitano, read-only ograničenja zadržana. Otvorena obuka i predaja [#101](https://github.com/tihidon/test1/issues/101#issuecomment-7261715043). Objava i read-back nisu dokaz host aktivacije, stvarnog prijema u zasebnoj sesiji niti kompetencije. Bez promena dozvola, runtime-a ili deploy-a.
