@@ -129,9 +129,9 @@ Ovo su eksterni pragovi i projektni kriterijumi, ne tvrdnje o ostvarenim perform
 
 Postupak po vrsti brisanja (CSS, funkcija, sejv, keš, asset, fajl, workflow, dokument, funkcija igre): [SC-RAD-01 §6](./SC-RAD-01-POSTAVKA-IZMENA-BRISANJE.md#6-brisanje-dokaz-po-vrsti). Projektni presedan (šest `.map-controls` deklaracija) je urađen u drugom buildu; u test1 selektor i dalje postoji ([SC-BRISANJE-3-PROVERE](./SC-BRISANJE-3-PROVERE.md)). Taj rezultat ne odobrava brisanje drugih CSS/JS delova.
 
-## 13. SC-A13 — GameMaker/GML
+## 13. SC-A13 — Tehnološki opseg
 
-Aktivni proizvod je HTML/JS PWA i nema GameMaker koda; GML pravila se ne primenjuju i ne unose u web kod (odluka vlasnika 25.11.2026). Ako se ikada radi stvarni GML port, pravila iz revizije 1.0 ovog dokumenta se vraćaju kao zaseban standard.
+Snail City se razvija kao HTML/CSS/JavaScript PWA sa postojećim rendererom i IndexedDB skladištem. Razvoj, QA i predaja dokaza odnose se na postojeći web runtime i identifikovani build.
 
 ## 14. SC-A14 — Obavezna QA matrica i release gate
 
