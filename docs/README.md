@@ -12,6 +12,10 @@ Istorijski indeks dokumenata za P3 (nije trenutni runtime dokaz): `tihidon/test1
 
 ### DOC-003 — aktuelni Agent Team registar (snapshot 26.11.2026)
 
+Aktuelni identitet Team paketa, auditora i profila vodi [kanonski DOC-003 u tihidon/agenti](https://github.com/tihidon/agenti/blob/main/agenti-GPT/docs/README.md#doc-003--aktuelni-agent-team-registar-snapshot-26112026).
+
+### Istorijski DOC-003 snapshot — paket 0.7.20
+
 Read-back 30.11.2026: [Snail City Agent Team](https://chatgpt.com/plugins/plugins_6b07821ba2488191803130852db1560a) **0.7.20**, release `pluginrel_6b0c9f2a0a288191bbdcc3282220b211`, USER/PRIVATE. Pročitano svih 37 fajlova, potvrđena oba manifesta i verzije svih 16 profila. Svaki profil upućuje na zajednički vodič ponašanja. Zasebni [Defensive Auditor](https://chatgpt.com/plugins/plugins_6b09efdf3dd88191a86ccd61374c07ae) **0.1.13**, release `pluginrel_6b0c83a87ae48191940a599911a2f98b`, 5/5 fajlova. Read-back potvrđuje sadržaj izdanja. Aktivacija u zasebnim sesijama i kvalifikacija nisu proverene.
 
 | Profil | Objavljena verzija |
