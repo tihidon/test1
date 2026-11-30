@@ -12,6 +12,29 @@ Istorijski indeks dokumenata za P3 (nije trenutni runtime dokaz): `tihidon/test1
 
 ### DOC-003 — aktuelni Agent Team registar (snapshot 26.11.2026)
 
+Read-back 30.11.2026: [Snail City Agent Team](https://chatgpt.com/plugins/plugins_6b07821ba2488191803130852db1560a) **0.7.20**, release `pluginrel_6b0c9f2a0a288191bbdcc3282220b211`, USER/PRIVATE. Pročitano svih 37 fajlova, potvrđena oba manifesta i verzije svih 16 profila. Svaki profil upućuje na zajednički vodič ponašanja. Zasebni [Defensive Auditor](https://chatgpt.com/plugins/plugins_6b09efdf3dd88191a86ccd61374c07ae) **0.1.13**, release `pluginrel_6b0c83a87ae48191940a599911a2f98b`, 5/5 fajlova. Read-back potvrđuje sadržaj izdanja. Aktivacija u zasebnim sesijama i kvalifikacija nisu proverene.
+
+| Profil | Objavljena verzija |
+|---|---|
+| `coordinate-team` | 0.5.18 |
+| `team-agent-conduct` | 0.1.4 |
+| `team-architecture` | 0.5.12 |
+| `team-chromium-qa` | 0.5.9 |
+| `team-defensive-auditor` | 0.1.9 |
+| `team-engineering` | 0.5.11 |
+| `team-handoff` | 0.5.9 |
+| `team-legal` | 0.1.4 |
+| `team-marketing` | 0.3.5 |
+| `team-qa-assurance` | 0.5.10 |
+| `team-qa-planning` | 0.5.9 |
+| `team-qa-release` | 0.5.9 |
+| `team-reliability` | 0.5.10 |
+| `team-rendering` | 0.5.10 |
+| `team-stress-test` | 0.5.10 |
+| `team-visual-design` | 0.5.15 |
+
+### Istorijski DOC-003 snapshot — paket 0.7.19
+
 Read-back 29.11.2026: [Snail City Agent Team](https://chatgpt.com/plugins/plugins_6b07821ba2488191803130852db1560a) **0.7.19**, release `pluginrel_6b0c86e2725881919dd28562f443d25d`, USER/PRIVATE. Oba manifesta potvrđena, 37/37 fajlova ponovo pročitano, 19/19 izmenjenih fajlova odgovara kandidatu, 16/16 profila referencira zajednički behavior.md i sadrži samo važeći interni postupak provere dokaza. Zajednički vodič upućuje na sistemsku primenu promena uključujući razvoj igre (test1 #106, `ec1db4d13171eea5cab2d6dfb96bbecc2348f523`; test-cl1 #20, `db73083309c883f361b8f3af48122e01a73acbe5`). Zasebni [Defensive Auditor](https://chatgpt.com/plugins/plugins_6b09efdf3dd88191a86ccd61374c07ae) **0.1.13**, release `pluginrel_6b0c83a87ae48191940a599911a2f98b`, USER/PRIVATE, 5/5 fajlova pročitano, read-only ograničenja zadržana. Otvorena obuka i predaja [#101](https://github.com/tihidon/test1/issues/101#issuecomment-7261715043). Objava i read-back nisu dokaz host aktivacije, stvarnog prijema u zasebnoj sesiji niti kompetencije. Bez promena dozvola, runtime-a ili deploy-a.
 
 | Profil | Objavljena verzija |
