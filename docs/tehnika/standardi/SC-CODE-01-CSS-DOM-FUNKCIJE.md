@@ -6,7 +6,7 @@
 
 **Oznaka:** SC-CODE-01 · **Revizija:** 1.0 · **Datum:** 25.11.2026.
 **Status:** PREDLOG STANDARDA ZA USVAJANJE (PR). Dokumentacija i alat za merenje; **runtime igre nije menjan**.
-**Opseg:** Snail City HTML/CSS/JavaScript PWA (Canvas 2D/WebGL, IndexedDB). Važi za AI agente, developere i reviewere, za svaki nov i menjan kod. GameMaker/GML nije deo ovog standarda (projekat nema `.gml`/`.yy`/`.yyp` fajlova; provereno 25.11.2026).
+**Opseg:** Snail City HTML/CSS/JavaScript PWA (Canvas 2D/WebGL, IndexedDB). Važi za AI agente, developere i reviewere, za svaki nov i menjan kod.
 **Modalitet:** **MORA** = uslov prihvatanja · **ZABRANJENO** = blokira merge · **PREPORUČENO** = primeniti kada se uklapa u postojeću arhitekturu.
 
 ## Sadržaj

@@ -51,7 +51,6 @@ Rezultat nad test1: **983 funkcijska čvora** (494 imenovana, 489 anonimnih) u 2
 | K05 | tri `commit` (indexed, local, app) | **važi:** `indexedRepository.commit`, `localRepository.commit` (storage) i `app` `commit(type, fields)`; namerno različiti slojevi | proveriti izbor jednog adaptera i ugovor revizije |
 | K06 | `boot` čeka `Promise.all([saved,atlas,mapArt])` | **važi:** isti izraz u `boot` | testirati neuspeh svake grane |
 | K07 | `scBuildVisualInstances` keš po identitetu `objects` | **važi:** `scVisualCache.objects===objects` | proveriti sve pisce `objects` (SC-REND-01 §5) |
-| K08 | web PWA naspram GML uputstava | **važi kao razlika platformi**, ne kontradikcija koda; GML pravila se ne primenjuju na ovaj build | — |
 
 Nalazi N01–N12 iz [SC-REND-01 §6](./SC-REND-01-CIST-KOD-I-RENDER.md#6-registar-nalaza-n01n12) se ne ponavljaju ovde.
 

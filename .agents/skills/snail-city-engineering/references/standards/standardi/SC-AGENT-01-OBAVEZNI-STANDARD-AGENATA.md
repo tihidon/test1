@@ -1,6 +1,6 @@
 # SNAIL CITY — OBAVEZNI STANDARD RADA AGENATA
 
-> **Izdanje za `tihidon/test1`.** Revizija 1.0 je projektni dokument (`SC-0.8.93-OBAVEZNI-STANDARD-AGENATA.md`, 24.11.2026). Pravila su prenesena bez izmene smisla; činjenice o buildu su provereni nad test1 `main` `2d66e55` (`index.html` SHA-256 `c19cc1ac…`) 25.11.2026. **Izmenjeno:** §1 tačka 3 (identitet buildova), §2 lista brzina (`[…,55]`, ne `[…,60]`), §7 stanje CSS bloka, §8 napomena da P0 o ikonicama važi za test-2, ne za test1, §13 GameMaker deo zamenjen jednom rečenicom (odluka vlasnika: projekat nema GML koda), §16 dopunjen. Pregled svih dokumenata: [docs/README.md](../../README.md).
+> **Izdanje za `tihidon/test1`.** Revizija 1.0 je projektni dokument (`SC-0.8.93-OBAVEZNI-STANDARD-AGENATA.md`, 24.11.2026). Pravila su prenesena bez izmene smisla; činjenice o buildu su provereni nad test1 `main` `2d66e55` (`index.html` SHA-256 `c19cc1ac…`) 25.11.2026. **Izmenjeno:** §1 tačka 3 (identitet buildova), §2 lista brzina (`[…,55]`, ne `[…,60]`), §7 stanje CSS bloka, §8 napomena da P0 o ikonicama važi za test-2, ne za test1, §16 dopunjen. Pregled svih dokumenata: [docs/README.md](../../README.md).
 
 **Oznaka:** SC-AGENT-01 | **Revizija dokumenta:** 1.1 (test1) | **Datum:** 25.11.2026.
 **Opseg:** Snail City 0.8.92 (test1) i naredni kandidati; AI agenti, developeri, revieweri i QA.
@@ -129,9 +129,9 @@ Ovo su eksterni pragovi i projektni kriterijumi, ne tvrdnje o ostvarenim perform
 
 Postupak po vrsti brisanja (CSS, funkcija, sejv, keš, asset, fajl, workflow, dokument, funkcija igre): [SC-RAD-01 §6](./SC-RAD-01-POSTAVKA-IZMENA-BRISANJE.md#6-brisanje-dokaz-po-vrsti). Projektni presedan (šest `.map-controls` deklaracija) je urađen u drugom buildu; u test1 selektor i dalje postoji ([SC-BRISANJE-3-PROVERE](./SC-BRISANJE-3-PROVERE.md)). Taj rezultat ne odobrava brisanje drugih CSS/JS delova.
 
-## 13. SC-A13 — GameMaker/GML
+## 13. SC-A13 — Tehnološki opseg
 
-Aktivni proizvod je HTML/JS PWA i nema GameMaker koda; GML pravila se ne primenjuju i ne unose u web kod (odluka vlasnika 25.11.2026). Ako se ikada radi stvarni GML port, pravila iz revizije 1.0 ovog dokumenta se vraćaju kao zaseban standard.
+Razvoj i tehničke isporuke za Snail City zasnivaju se na postojećoj HTML/CSS/JavaScript PWA. Koristi stvarne web module i izvršni kod utvrđenog builda.
 
 ## 14. SC-A14 — Obavezna QA matrica i release gate
 

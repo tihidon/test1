@@ -13,7 +13,7 @@
 1. U izvršnom HTML-u ostaje **jedan CSS `<style>`** i nijedan `link rel=stylesheet`; nema novog mrežnog zahteva.
 2. Sva ranija CSS pravila, deklaracije, redosled, `@media`, `@keyframes` i custom properties ostaju semantički identični pre vizuelne regresije.
 3. Nema HTML tabela u prodavnici, nema izvršnih SVG elemenata/SVG asset URL-ova; jaja ostaju originalni WebP, a prethodno rasterizovani ukrasi PNG.
-4. Ne dirati `Renderer.resize`, `canvas.width/height`, `paintMap`, `openScreen`, `shop`, koordinatni/hit-test lanac, state, ekonomiju i GML.
+4. Ne dirati `Renderer.resize`, `canvas.width/height`, `paintMap`, `openScreen`, `shop`, koordinatni/hit-test lanac, stanje i ekonomiju.
 5. PW-01: isti IndexedDB `saveId/revision/level` nakon online → offline → gašenja → hladnog otvaranja, nov Service Worker potpuno precache-ovan.
 6. Dokaz realnog prikaza u Chromiumu i na HONOR telefonu: ostrvo, prodavnica/jaja, inkubator, kartice, modal, portret/landscape, trka/povratak; ne izmišljati screenshot ili FPS.
 7. Uporediti **istu verziju, isti sejv i isti uređaj** u ponovljenim A/B/R merenjima (startup first visible, pointerup → next paint, `Layout` wall/CPU, raster, long tasks, p50/p95/max).
@@ -46,7 +46,6 @@ Postojeći stilovi su bili dodavani kroz verzijske blokove: osnovni; accessibili
 - **Oznake:** samo izvršne verzijske oznake `0.8.91`/`0.8.91-raster` promenjene su u `0.8.92`/`0.8.92-css-unified-p1`; drugi JavaScript netaknut.
 - **PWA:** zadržan jedan postojeći `sw.js`, `CORE_PATHS` i storage logika; promenjen samo namespace `CACHE_NAME` u `snail-city-shell-0.8.92-css-unified-p1-r1` i komentar verzije. To izoluje keš kandidata. **Ovo ne dokazuje offline ponovni start.**
 - **SVG politika SC-CSS-01:** ne koristiti SVG u ovom trenutnom izvršnom buildu, pošto su svi direktni SVG resursi već uklonjeni i potrebe za SVG-om ovde nisu identifikovane. Ne proglašavati SVG univerzalno lošim: novo uvođenje samo uz konkretan funkcionalni razlog, izmerenu korist i Chromium/Android dokaz. Ne reaktivirati stare SVG ukrase samo radi izgleda.
-- **GML:** GameMaker objekti i sobe **nisu izmenjeni**. `Create`, `Step`, `Draw GUI` i `Clean Up` nisu predmet ovog PWA HTML patch-a. Svi podsistemi `global.game_data`, save/load i tajmeri ostaju netaknuti.
 
 ### Strukturna kontrola posle izmene
 
@@ -111,7 +110,7 @@ Postojeći stilovi su bili dodavani kroz verzijske blokove: osnovni; accessibili
 | Identifikovan tačan broj CSS blokova i HTML tabela | **URAĐENO** |
 | Proveren SVG status izvršnog koda | **URAĐENO** |
 | Jedan CSS blok, očuvana pravila i cascade | **URAĐENO** |
-| Očuvane GameMaker/WebGL/ekonomija funkcije u izvornom kodu | **URAĐENO** (statička provera, ne E2E) |
+| Očuvane WebGL i ekonomske funkcije u izvornom kodu | **URAĐENO** (statička provera, ne E2E) |
 | Novi P1 ZIP i rollback originala | **URAĐENO** |
 | Node sintaksa, CSS AST, SW core putanje | **URAĐENO** |
 | Pravi Chromium screenshot v0.8.92 | **NIJE URAĐENO** (blokirano browser policy) |
